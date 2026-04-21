@@ -1,0 +1,26 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      OPENFISCAL_API_KEY:
+        type: string
+        description: "열린재정(openfiscaldata.go.kr) API 키 — 필수"
+      DATAGOKR_API_KEY:
+        type: string
+        description: "공공데이터포털(data.go.kr) API 키 — 선택"
+      NABOSTATS_API_KEY:
+        type: string
+        description: "국회예산정책처(nabostats.go.kr) API 키 — 선택 (fiscal_stats 사용 시 필요)"
+    required:
+      - OPENFISCAL_API_KEY
+  commandFunction: |
+    (config) => ({
+      command: "node",
+      args: ["dist/index.js"],
+      env: {
+        OPENFISCAL_API_KEY: config.OPENFISCAL_API_KEY,
+        DATAGOKR_API_KEY: config.DATAGOKR_API_KEY ?? "",
+        NABOSTATS_API_KEY: config.NABOSTATS_API_KEY ?? "",
+      }
+    })

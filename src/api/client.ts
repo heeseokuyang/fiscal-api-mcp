@@ -50,7 +50,7 @@ export function createFiscalClient(config: AppConfig) {
     const promise = (async (): Promise<FiscalApiResult> => {
       const qs = new URLSearchParams({ ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])), KEY: config.apiKeys.openfiscalApiKey, Type: "json", pSize: String(config.maxPageSize) });
       const url = `${FISCAL_API_BASE_URLS.openFiscal}/${apiCode}?${qs.toString()}`;
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
       const data = await res.json() as OpenFiscalRawResponse;
 
@@ -102,7 +102,7 @@ export function createFiscalClient(config: AppConfig) {
         numOfRows: String(config.maxPageSize),
       });
       const url = `${FISCAL_API_BASE_URLS.dataGoKr}/${serviceCode}?${qs.toString()}`;
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
       const xml = await res.text();
       const result = parseDataGoKrXml(xml);
@@ -138,7 +138,7 @@ export function createFiscalClient(config: AppConfig) {
         apiKey: nabostatsApiKey,
       });
       const url = `${FISCAL_API_BASE_URLS.naboStats}/${statCode}?${qs.toString()}`;
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
       const data = await res.json() as { totalCount?: number; data?: Record<string, unknown>[] };
       const result: FiscalApiResult = {

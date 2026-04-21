@@ -13,8 +13,8 @@ const STAT_CODE_MAP = {
 export function registerFiscalStatsTool(
   server: McpServer,
   config: AppConfig,
+  client: ReturnType<typeof createFiscalClient>,
 ): void {
-  const client = createFiscalClient(config);
 
   server.tool(
     "fiscal_stats",

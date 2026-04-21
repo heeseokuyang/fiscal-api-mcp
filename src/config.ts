@@ -7,7 +7,7 @@ export interface FiscalApiKeyConfig {
 }
 
 export interface ServerConfig {
-  readonly transport: "stdio" | "http";
+  readonly transport: "stdio";
   readonly port: number;
   readonly logLevel: "debug" | "info" | "warn" | "error";
 }
@@ -89,7 +89,7 @@ export function loadConfig(): AppConfig {
       nabostatsApiKey: optionalEnv("NABOSTATS_API_KEY"),
     },
     server: {
-      transport: envEnum("MCP_TRANSPORT", ["stdio", "http"] as const, "stdio"),
+      transport: envEnum("MCP_TRANSPORT", ["stdio"] as const, "stdio"),
       port: envIntOrDefault("MCP_PORT", 3000),
       logLevel: envEnum("LOG_LEVEL", ["debug", "info", "warn", "error"] as const, "info"),
     },

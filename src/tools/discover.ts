@@ -25,21 +25,29 @@ category 값: budget(예산) / settlement(결산) / performance(집행실적) / 
         .describe("데이터 소스 필터"),
     },
     async (params) => {
-      const results = searchCatalog({
-        keyword: params.keyword,
-        category: params.category as FiscalCategory | undefined,
-        source: params.source as FiscalSource | undefined,
-      });
+      try {
+        const results = searchCatalog({
+          keyword: params.keyword,
+          category: params.category as FiscalCategory | undefined,
+          source: params.source as FiscalSource | undefined,
+        });
 
-      if (results.length === 0) {
+        if (results.length === 0) {
+          return {
+            content: [{ type: "text" as const, text: JSON.stringify({ results: [], message: "검색 결과가 없습니다. keyword나 category를 변경해보세요." }) }],
+          };
+        }
+
         return {
-          content: [{ type: "text" as const, text: JSON.stringify({ results: [], message: "검색 결과가 없습니다. keyword나 category를 변경해보세요." }) }],
+          content: [{ type: "text" as const, text: JSON.stringify({ total: results.length, results }) }],
+        };
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : String(err);
+        return {
+          content: [{ type: "text" as const, text: JSON.stringify({ error: message }) }],
+          isError: true,
         };
       }
-
-      return {
-        content: [{ type: "text" as const, text: JSON.stringify({ total: results.length, results }) }],
-      };
     },
   );
 }

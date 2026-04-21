@@ -9,8 +9,8 @@ const CURRENT_YEAR = new Date().getFullYear();
 export function registerFiscalMinistryTool(
   server: McpServer,
   config: AppConfig,
+  client: ReturnType<typeof createFiscalClient>,
 ): void {
-  const client = createFiscalClient(config);
 
   server.tool(
     "fiscal_ministry",

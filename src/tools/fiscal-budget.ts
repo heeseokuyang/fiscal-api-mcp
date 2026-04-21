@@ -7,8 +7,8 @@ import { createFiscalClient } from "../api/client.js";
 export function registerFiscalBudgetTool(
   server: McpServer,
   config: AppConfig,
+  client: ReturnType<typeof createFiscalClient>,
 ): void {
-  const client = createFiscalClient(config);
 
   server.tool(
     "fiscal_budget",

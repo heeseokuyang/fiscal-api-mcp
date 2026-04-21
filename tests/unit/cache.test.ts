@@ -1,6 +1,6 @@
 // tests/unit/cache.test.ts
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { createCache } from "../../src/api/cache.js";
+import { createCache, buildCacheKey } from "../../src/api/cache.js";
 
 describe("createCache", () => {
   beforeEach(() => { vi.useFakeTimers(); });
@@ -35,5 +35,19 @@ describe("createCache", () => {
     cache.set("k1", "data", 60);
     cache.invalidate("k1");
     expect(cache.get("k1")).toBeUndefined();
+  });
+});
+
+describe("buildCacheKey", () => {
+  it("파트들을 콜론으로 연결한다", () => {
+    expect(buildCacheKey(["openfiscal", "FSCMINISTRY", "2024"])).toBe("openfiscal:FSCMINISTRY:2024");
+  });
+
+  it("undefined 파트는 제외한다", () => {
+    expect(buildCacheKey(["openfiscal", undefined, "FSCMINISTRY"])).toBe("openfiscal:FSCMINISTRY");
+  });
+
+  it("숫자 0은 제외하지 않는다", () => {
+    expect(buildCacheKey(["bills", 0])).toBe("bills:0");
   });
 });

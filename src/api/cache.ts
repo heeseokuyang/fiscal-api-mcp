@@ -43,5 +43,5 @@ export function createCache(config: { enabled: boolean }): Cache {
 }
 
 export function buildCacheKey(parts: (string | number | undefined)[]): string {
-  return parts.filter(Boolean).join(":");
+  return parts.filter((p): p is string | number => p !== undefined).join(":");
 }

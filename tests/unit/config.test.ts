@@ -10,7 +10,10 @@ describe("loadConfig", () => {
   });
 
   afterEach(() => {
-    process.env = { ...originalEnv };
+    Object.keys(process.env).forEach((k) => {
+      if (!(k in originalEnv)) delete process.env[k];
+    });
+    Object.assign(process.env, originalEnv);
   });
 
   it("OPENFISCAL_API_KEY가 있으면 설정을 반환한다", () => {
@@ -45,5 +48,27 @@ describe("loadConfig", () => {
     expect(config.cache.ttlBudget).toBe(86400);
     expect(config.cache.ttlProgram).toBe(21600);
     expect(config.cache.ttlExecution).toBe(3600);
+  });
+
+  it("OPENFISCAL_API_KEY가 공백만 있으면 에러를 던진다", () => {
+    process.env.OPENFISCAL_API_KEY = "   ";
+    expect(() => loadConfig()).toThrow("OPENFISCAL_API_KEY");
+  });
+
+  it("DATAGOKR_API_KEY가 있으면 값을 반환한다", () => {
+    process.env.DATAGOKR_API_KEY = "datagokr-key";
+    const config = loadConfig();
+    expect(config.apiKeys.dataGoKrApiKey).toBe("datagokr-key");
+  });
+
+  it("CACHE_ENABLED=false이면 enabled가 false이다", () => {
+    process.env.CACHE_ENABLED = "false";
+    const config = loadConfig();
+    expect(config.cache.enabled).toBe(false);
+  });
+
+  it("MCP_TRANSPORT에 유효하지 않은 값이면 에러를 던진다", () => {
+    process.env.MCP_TRANSPORT = "grpc";
+    expect(() => loadConfig()).toThrow("MCP_TRANSPORT");
   });
 });

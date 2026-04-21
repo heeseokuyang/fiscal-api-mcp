@@ -63,6 +63,21 @@ function envBoolOrDefault(name: string, defaultValue: boolean): boolean {
   return raw === "true" || raw === "1";
 }
 
+function envEnum<T extends string>(
+  name: string,
+  allowed: readonly T[],
+  defaultValue: T,
+): T {
+  const raw = optionalEnv(name);
+  if (raw === undefined) return defaultValue;
+  if (!(allowed as readonly string[]).includes(raw)) {
+    throw new Error(
+      `환경 변수 ${name}의 값 "${raw}"은(는) 유효하지 않습니다. 허용값: ${allowed.join(", ")}`,
+    );
+  }
+  return raw as T;
+}
+
 export function loadConfig(): AppConfig {
   return {
     apiKeys: {
@@ -74,9 +89,9 @@ export function loadConfig(): AppConfig {
       nabostatsApiKey: optionalEnv("NABOSTATS_API_KEY"),
     },
     server: {
-      transport: envOrDefault("MCP_TRANSPORT", "stdio") as "stdio" | "http",
+      transport: envEnum("MCP_TRANSPORT", ["stdio", "http"] as const, "stdio"),
       port: envIntOrDefault("MCP_PORT", 3000),
-      logLevel: envOrDefault("LOG_LEVEL", "info") as "debug" | "info" | "warn" | "error",
+      logLevel: envEnum("LOG_LEVEL", ["debug", "info", "warn", "error"] as const, "info"),
     },
     cache: {
       enabled: envBoolOrDefault("CACHE_ENABLED", true),

@@ -88,22 +88,34 @@ export function createFiscalClient(config: AppConfig) {
     if (!config.apiKeys.dataGoKrApiKey) {
       throw new Error("DATAGOKR_API_KEY가 설정되지 않았습니다.");
     }
+    const dataGoKrApiKey = config.apiKeys.dataGoKrApiKey;
     const cacheKey = buildCacheKey(["datagokr", serviceCode, ...Object.entries(params).flat().map(String)]);
     const cached = cache.get<FiscalApiResult>(cacheKey);
     if (cached) return cached;
 
-    const qs = new URLSearchParams({
-      ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])),
-      serviceKey: config.apiKeys.dataGoKrApiKey,
-      numOfRows: String(config.maxPageSize),
-    });
-    const url = `${FISCAL_API_BASE_URLS.dataGoKr}/${serviceCode}?${qs.toString()}`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
-    const xml = await res.text();
-    const result = parseDataGoKrXml(xml);
-    cache.set(cacheKey, result, config.cache.ttlBudget);
-    return result;
+    if (inflight.has(cacheKey)) return inflight.get(cacheKey)!;
+
+    const promise = (async (): Promise<FiscalApiResult> => {
+      const qs = new URLSearchParams({
+        ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])),
+        serviceKey: dataGoKrApiKey,
+        numOfRows: String(config.maxPageSize),
+      });
+      const url = `${FISCAL_API_BASE_URLS.dataGoKr}/${serviceCode}?${qs.toString()}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
+      const xml = await res.text();
+      const result = parseDataGoKrXml(xml);
+      cache.set(cacheKey, result, config.cache.ttlBudget);
+      return result;
+    })();
+
+    inflight.set(cacheKey, promise);
+    try {
+      return await promise;
+    } finally {
+      inflight.delete(cacheKey);
+    }
   }
 
   async function fetchNaboStats(
@@ -113,24 +125,36 @@ export function createFiscalClient(config: AppConfig) {
     if (!config.apiKeys.nabostatsApiKey) {
       throw new Error("NABOSTATS_API_KEY가 설정되지 않았습니다.");
     }
+    const nabostatsApiKey = config.apiKeys.nabostatsApiKey;
     const cacheKey = buildCacheKey(["nabostats", statCode, ...Object.entries(params).flat().map(String)]);
     const cached = cache.get<FiscalApiResult>(cacheKey);
     if (cached) return cached;
 
-    const qs = new URLSearchParams({
-      ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])),
-      apiKey: config.apiKeys.nabostatsApiKey,
-    });
-    const url = `${FISCAL_API_BASE_URLS.naboStats}/${statCode}?${qs.toString()}`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
-    const data = await res.json() as { totalCount?: number; data?: Record<string, unknown>[] };
-    const result: FiscalApiResult = {
-      totalCount: data.totalCount ?? data.data?.length ?? 0,
-      rows: data.data ?? [],
-    };
-    cache.set(cacheKey, result, config.cache.ttlBudget);
-    return result;
+    if (inflight.has(cacheKey)) return inflight.get(cacheKey)!;
+
+    const promise = (async (): Promise<FiscalApiResult> => {
+      const qs = new URLSearchParams({
+        ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])),
+        apiKey: nabostatsApiKey,
+      });
+      const url = `${FISCAL_API_BASE_URLS.naboStats}/${statCode}?${qs.toString()}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
+      const data = await res.json() as { totalCount?: number; data?: Record<string, unknown>[] };
+      const result: FiscalApiResult = {
+        totalCount: data.totalCount ?? data.data?.length ?? 0,
+        rows: data.data ?? [],
+      };
+      cache.set(cacheKey, result, config.cache.ttlBudget);
+      return result;
+    })();
+
+    inflight.set(cacheKey, promise);
+    try {
+      return await promise;
+    } finally {
+      inflight.delete(cacheKey);
+    }
   }
 
   return { fetchOpenFiscal, fetchDataGoKr, fetchNaboStats };

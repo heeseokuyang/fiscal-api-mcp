@@ -5,6 +5,9 @@ import {
 } from "../config.js";
 import { createCache, buildCacheKey } from "./cache.js";
 import { parseDataGoKrXml } from "./xml-parser.js";
+import pRetry, { AbortError } from "p-retry";
+import pLimit from "p-limit";
+import CircuitBreaker from "opossum";
 
 export interface FiscalApiResult {
   readonly totalCount: number;
@@ -38,6 +41,46 @@ const OPENFISCAL_ERROR_CODES: Record<string, string> = {
   "ERROR-601": "SQL 문장 오류입니다.",
 };
 
+// 재시도 불필요한 에러 코드 (데이터 없음, 인증 실패, 잘못된 파라미터)
+const NON_RETRYABLE_CODES = new Set([
+  "INFO-200",
+  "INFO-300",
+  "ERROR-290",
+  "ERROR-300",
+  "ERROR-310",
+  "ERROR-333",
+  "ERROR-336",
+  "ERROR-337",
+]);
+
+// 동시 요청 최대 3개 제한 (ERROR-337 일별 트래픽 방지)
+const limiter = pLimit(3);
+
+// HTTP 요청 단독 함수 (서킷 브레이커가 감시하는 대상)
+async function httpGet(url: string): Promise<string> {
+  const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
+  return res.text();
+}
+
+// 서킷 브레이커: 연속 실패 시 30초 동안 요청 차단
+const breaker = new CircuitBreaker(httpGet, {
+  timeout: 16_000,                  // 16초 내 응답 없으면 실패 처리
+  errorThresholdPercentage: 50,     // 실패율 50% 넘으면 차단
+  resetTimeout: 30_000,             // 30초 후 자동 복구 시도
+  name: "openfiscal-http",
+});
+
+breaker.on("open", () =>
+  console.warn("[서킷브레이커] 열림 — API 서버 연결 불가, 30초 후 재시도"),
+);
+breaker.on("close", () =>
+  console.info("[서킷브레이커] 닫힘 — API 서버 연결 복구"),
+);
+breaker.on("halfOpen", () =>
+  console.info("[서킷브레이커] 반열림 — 복구 여부 확인 중"),
+);
+
 export function createFiscalClient(config: AppConfig) {
   const cache = createCache(config.cache);
   const inflight = new Map<string, Promise<FiscalApiResult>>();
@@ -52,12 +95,39 @@ export function createFiscalClient(config: AppConfig) {
 
     if (inflight.has(cacheKey)) return inflight.get(cacheKey)!;
 
-    const promise = (async (): Promise<FiscalApiResult> => {
-      const qs = new URLSearchParams({ ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])), KEY: config.apiKeys.openfiscalApiKey, Type: "json", pSize: String(config.maxPageSize) });
+    const promise = limiter(async (): Promise<FiscalApiResult> => {
+      const qs = new URLSearchParams({
+        ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])),
+        KEY: config.apiKeys.openfiscalApiKey,
+        Type: "json",
+        pSize: String(config.maxPageSize),
+      });
       const url = `${FISCAL_API_BASE_URLS.openFiscal}/${apiCode}?${qs.toString()}`;
-      const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
-      const rawText = await res.text();
+
+      // 재시도: 네트워크/서버 오류만, 최대 2회 추가 시도 (총 3회)
+      const rawText = await pRetry(
+        async () => {
+          if (breaker.opened) {
+            throw new AbortError(
+              "API 서버가 현재 응답하지 않습니다. 잠시 후 다시 시도해주세요.",
+            );
+          }
+          return breaker.fire(url) as Promise<string>;
+        },
+        {
+          retries: 2,
+          factor: 2,
+          minTimeout: 1_000,
+          maxTimeout: 5_000,
+          onFailedAttempt: (error) => {
+            if (error instanceof AbortError) return; // 재시도 안 함
+            console.warn(
+              `[재시도] ${apiCode} — ${error.attemptNumber}번째 실패 (남은 횟수: ${error.retriesLeft}): ${String(error)}`,
+            );
+          },
+        },
+      );
+
       const data = JSON.parse(JSON.parse(rawText)) as OpenFiscalRawResponse;
 
       if (!(apiCode in data)) {
@@ -74,7 +144,12 @@ export function createFiscalClient(config: AppConfig) {
 
       if (resultCode !== "INFO-000") {
         const known = OPENFISCAL_ERROR_CODES[resultCode];
-        throw new Error(known ?? resultMessage);
+        const errorMsg = known ?? resultMessage;
+        // 재시도 불필요한 API 오류는 AbortError로 즉시 종료
+        if (NON_RETRYABLE_CODES.has(resultCode)) {
+          throw new AbortError(errorMsg);
+        }
+        throw new Error(errorMsg);
       }
 
       const result: FiscalApiResult = {
@@ -85,7 +160,7 @@ export function createFiscalClient(config: AppConfig) {
       const ttl = config.cache.ttlExecution;
       cache.set(cacheKey, result, ttl);
       return result;
-    })();
+    });
 
     inflight.set(cacheKey, promise);
     try {

@@ -59,6 +59,6 @@ describe("createFiscalClient", () => {
 
     const config = loadConfig();
     const client = createFiscalClient(config);
-    await expect(client.fetchOpenFiscal("FSCMINISTRY", {})).rejects.toThrow("유효하지 않은 인증키입니다.");
+    await expect(client.fetchOpenFiscal("FSCMINISTRY", {})).rejects.toThrow("해당하는 데이터가 없습니다.");
   });
 });

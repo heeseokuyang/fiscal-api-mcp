@@ -25,12 +25,17 @@ interface OpenFiscalRawResponse {
 
 const OPENFISCAL_ERROR_CODES: Record<string, string> = {
   "INFO-000": "정상 처리",
-  "INFO-100": "인증키가 입력되지 않았습니다.",
-  "INFO-200": "유효하지 않은 인증키입니다.",
-  "INFO-300": "요청 제한 횟수를 초과했습니다.",
-  "ERROR-300": "필수 파라미터가 누락되었습니다.",
-  "ERROR-500": "서버 내부 오류가 발생했습니다.",
-  "DATA-000": "해당 조건의 데이터가 없습니다.",
+  "INFO-200": "해당하는 데이터가 없습니다.",
+  "INFO-300": "관리자에 의해 인증키 사용이 제한되었습니다.",
+  "ERROR-290": "인증키가 유효하지 않습니다.",
+  "ERROR-300": "필수 값이 누락되어 있습니다.",
+  "ERROR-310": "해당하는 서비스를 찾을 수 없습니다.",
+  "ERROR-333": "요청위치 값의 타입이 유효하지 않습니다.",
+  "ERROR-336": "데이터 요청은 한번에 최대 1,000건을 넘을 수 없습니다.",
+  "ERROR-337": "일별 트래픽 제한을 넘은 호출입니다.",
+  "ERROR-500": "서버 오류입니다.",
+  "ERROR-600": "데이터베이스 연결 오류입니다.",
+  "ERROR-601": "SQL 문장 오류입니다.",
 };
 
 export function createFiscalClient(config: AppConfig) {
@@ -52,7 +57,16 @@ export function createFiscalClient(config: AppConfig) {
       const url = `${FISCAL_API_BASE_URLS.openFiscal}/${apiCode}?${qs.toString()}`;
       const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
-      const data = await res.json() as OpenFiscalRawResponse;
+      const rawText = await res.text();
+      const data = JSON.parse(JSON.parse(rawText)) as OpenFiscalRawResponse;
+
+      if (!(apiCode in data)) {
+        const flat = data as unknown as { RESULT?: { CODE: string; MESSAGE: string } };
+        const code = flat.RESULT?.CODE ?? "UNKNOWN";
+        const msg = flat.RESULT?.MESSAGE ?? "알 수 없는 오류";
+        const known = OPENFISCAL_ERROR_CODES[code];
+        throw new Error(known ?? msg);
+      }
 
       const [headBlock, rowBlock] = data[apiCode];
       const resultCode = headBlock.head[1].RESULT.CODE;
@@ -65,7 +79,7 @@ export function createFiscalClient(config: AppConfig) {
 
       const result: FiscalApiResult = {
         totalCount: headBlock.head[0].list_total_count,
-        rows: [...rowBlock.row],
+        rows: rowBlock.row ? [...rowBlock.row] : [],
       };
 
       const ttl = config.cache.ttlExecution;

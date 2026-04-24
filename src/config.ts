@@ -105,7 +105,7 @@ export function loadConfig(): AppConfig {
 }
 
 export const FISCAL_API_BASE_URLS = {
-  openFiscal: "https://openfiscaldata.go.kr/openapi",
+  openFiscal: "https://openapi.openfiscaldata.go.kr",
   dataGoKr: "https://apis.data.go.kr",
   naboStats: "https://www.nabostats.go.kr/openapi",
 } as const;

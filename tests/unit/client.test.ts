@@ -10,21 +10,22 @@ describe("createFiscalClient", () => {
   });
 
   it("fetchOpenFiscal이 올바른 URL을 호출한다", async () => {
+    const payload = JSON.stringify({
+      FSCMINISTRY: [
+        {
+          head: [
+            { list_total_count: 1 },
+            { RESULT: { CODE: "INFO-000", MESSAGE: "정상 처리" } },
+          ],
+        },
+        { row: [{ MINISTRY_NM: "기획재정부" }] },
+      ],
+    });
     const mockResponse = {
       ok: true,
-      json: async () => ({
-        FSCMINISTRY: [
-          {
-            head: [
-              { list_total_count: 1 },
-              { RESULT: { CODE: "INFO-000", MESSAGE: "정상 처리" } },
-            ],
-          },
-          { row: [{ MINISTRY_NM: "기획재정부" }] },
-        ],
-      }),
+      text: async () => JSON.stringify(payload),
     };
-    vi.mocked(fetch).mockResolvedValue(mockResponse as Response);
+    vi.mocked(fetch).mockResolvedValue(mockResponse as unknown as Response);
 
     const config = loadConfig();
     const client = createFiscalClient(config);
@@ -40,20 +41,21 @@ describe("createFiscalClient", () => {
   });
 
   it("API가 INFO-000 이외 코드를 반환하면 에러를 던진다", async () => {
+    const payload = JSON.stringify({
+      FSCMINISTRY: [
+        {
+          head: [
+            { list_total_count: 0 },
+            { RESULT: { CODE: "INFO-200", MESSAGE: "유효하지 않은 인증키" } },
+          ],
+        },
+        { row: [] },
+      ],
+    });
     vi.mocked(fetch).mockResolvedValue({
       ok: true,
-      json: async () => ({
-        FSCMINISTRY: [
-          {
-            head: [
-              { list_total_count: 0 },
-              { RESULT: { CODE: "INFO-200", MESSAGE: "유효하지 않은 인증키" } },
-            ],
-          },
-          { row: [] },
-        ],
-      }),
-    } as Response);
+      text: async () => JSON.stringify(payload),
+    } as unknown as Response);
 
     const config = loadConfig();
     const client = createFiscalClient(config);

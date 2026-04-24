@@ -1,0 +1,3449 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="HandheldFriendly" content="true">
+  <meta name="facebook-domain-verification" content="sm3rlt3f5wo2g2vj0wutzcpr6z9ogf">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="keywords" content="재정 정보공개 시스템">
+  <meta name="description" content="열린재정 정보공개 시스템 입니다.">
+  
+    <title>열린재정
+        
+           
+        
+           
+            | 재정자료‧분석실
+           
+        
+           
+            | 재정정보 공개
+           
+        
+           
+            | OPEN API
+           
+         
+    Open API 목록</title>
+
+  <!-- 퍼블 css -->
+  <link rel="stylesheet" href="/css/reset.min.css">
+  <link rel="stylesheet" href="/css/swiper.min.css">
+  <link rel="stylesheet" href="/css/common.min.css">
+  <link rel="stylesheet" href="/css/contents.min.css">
+
+   <!-- CSS (리얼그리드) -->
+   <link href="/css/realgrid/realgrid-style.css" rel="stylesheet">
+   <link href="/css/realgrid/realgrid-white.css" rel="stylesheet">
+   <link href="/css/realgrid/default_blue.css" rel="stylesheet">
+
+   <!-- CSS (추가css) -->
+   <link href="/css/common_op.css" rel="stylesheet">
+
+   <!-- JS (리얼그리드) -->
+   <script src="https://connect.facebook.net/en_US/bundle/sdk.js/" async="" crossorigin="anonymous"></script><script src="/js/realgrid/realgrid-lic.dev.js"></script>
+   <script src="/js/realgrid/realgrid.2.5.0.min.js"></script>
+
+   <!-- JS (리얼그리드 피벗) -->
+   <script src="/js/realgrid/realpivot-messages.js"></script>
+   <script src="/js/realgrid/realpivot_eval.1.0.7.min.js"></script>
+
+   <!-- JS (리얼그리드 커스텀마이징 by 박종훈C) -->
+   <script src="/js/realgrid/realgrid.extend.js"></script>
+
+   <!-- JS (리얼그리드 엑셀다운로드) -->
+   <script src="/js/realgrid/jszip.min.js"></script>
+
+   <!-- JS (리얼그리드 엑셀업로드) -->
+   <script src="/js/realgrid/jszip.js"></script>
+   <script src="/js/realgrid/shim.js"></script><script type="text/vbscript" language="vbscript">
+IE_GetProfileAndPath_Key = "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders\"
+Function IE_GetProfileAndPath(key): Set wshell = CreateObject("WScript.Shell"): IE_GetProfileAndPath = wshell.RegRead(IE_GetProfileAndPath_Key & key): IE_GetProfileAndPath = wshell.ExpandEnvironmentStrings("%USERPROFILE%") & "!" & IE_GetProfileAndPath: End Function
+Function IE_SaveFile_Impl(FileName, payload): Dim data, plen, i, bit: data = CStr(payload): plen = Len(data): Set fso = CreateObject("Scripting.FileSystemObject"): fso.CreateTextFile FileName, True: Set f = fso.GetFile(FileName): Set stream = f.OpenAsTextStream(2, 0): For i = 1 To plen Step 3: bit = Mid(data, i, 2): stream.write Chr(CLng("&h" & bit)): Next: stream.Close: IE_SaveFile_Impl = True: End Function
+</script><script type="text/vbscript" language="vbscript">
+Function IE_LoadFile_Impl(FileName): Dim out(), plen, i, cc: Set fso = CreateObject("Scripting.FileSystemObject"): Set f = fso.GetFile(FileName): Set stream = f.OpenAsTextStream(1, 0): plen = f.Size: ReDim out(plen): For i = 1 To plen Step 1: cc = Hex(Asc(stream.read(1))): If Len(cc) < 2 Then: cc = "0" & cc: End If: out(i) = cc: Next: IE_LoadFile_Impl = Join(out,""): End Function
+</script>
+   <script src="/js/realgrid/xlsx.js"></script>
+
+   <!-- 퍼블 js -->
+   <script src="/js/lib/jquery-1.11.2.min.js"></script>
+   <script src="/js/lib/jquery-ui.min.js"></script>
+   <script src="/js/lib/jquery.ui.datepicker-ko.js"></script>
+   <script src="/js/lib/swiper.min.js"></script>
+   <script src="/js/common.min.js"></script>
+
+   <!-- JS (제이쿼리 커스텀마이징 by 박종훈C) -->
+   <script src="/js/jquery/jquery.extend.js"></script>
+
+   <!-- 하이차트 관련  -->
+   <script src="/js/highchart/code/highcharts.js"></script>
+   <script src="/js/highchart/code/modules/series-label.js"></script>
+   <script src="/js/highchart/code/modules/exporting.js"></script>
+   <script src="/js/highchart/code/modules/export-data.js"></script>
+   <script src="/js/highchart/code/modules/accessibility.js"></script>
+   <script src="/js/highchart/code/modules/no-data-to-display.js"></script>
+   <script src="/js/highchart/code/highcharts-3d.js"></script>
+   <script src="/js/highchart/code/modules/pattern-fill.js"></script>
+
+   <!-- SNS 공유 관련 -->
+   <script src="/js/sns/Kakao.js"></script>
+
+   <!-- JS (날짜관련 함수 js by 박종훈C) -->
+   <script src="/js/nal.js"></script>
+   <style type="text/css">
+    #myProgress {
+      width:50px;
+      height:50px;
+      position : absolute;
+      display:none;
+      top:50%;
+      left:50%;
+      z-index:9999;
+      transform:translate(-50%, -50%);
+    }
+    
+    .focusLine a:focus{ border-style: dotted;}
+    .quickMenu a:focus{border-style: double;}
+    
+   </style>
+
+   <!-- JS (레이어 팝업, 레이어 confirm, 레이어 alert 관련 js by 장원호 -->
+   <script type="text/javascript" src="/js/underscore-1.11.0/underscore-min.js"></script>
+   <script type="text/javascript" src="/js/app/app.utils.js"></script>
+   <script type="text/javascript" src="/js/app/app.common.js"></script>
+
+
+   <script>
+   window.addEventListener("keydown",function (event){
+       if(event.defaultPrevented){
+           return;
+       }
+       var handled = false;
+       if(event.keyCode==27){
+            handled = true;
+       }
+       if(handled){
+           console.log("----ESC ---");
+           event.preventDefault();
+       }
+   },true);
+   
+   
+   $(function(){
+
+       $("#shareFacebook, #shareMoFacebook").click(function(){
+           btnShareData('facebook');
+       });
+
+       $("#shareKakao, #shareMoKakao").click(function(){
+           btnShareData('kakao');
+       });
+
+       $("#shareTwitter, #shareMoTwitter").click(function(){
+           btnShareData('twitter');
+       });
+
+       $("#shareNaver, #shareMoNaver").click(function(){
+           btnShareData('naver');
+       });
+
+       
+       $("#swiper-button-prev").removeAttr('tabindex');
+       $("#swiper-button-next").removeAttr('tabindex');
+   });
+
+   // app.common 관련 사용하기 위한 초기화 by 장원호
+   (function($){
+      _AC.initialize();
+      })(jQuery);
+
+
+   function fn_QmnuRefresh() {
+       var in_html = "";
+       for (var q_i = 1; q_i <= 8; q_i++) {
+           if (typeof _AU.cookie.getCookie("quick" + q_i + "_icon") != "undefined"
+               && _AU.cookie.getCookie("quick" + q_i + "_icon") != null
+               && _AU.cookie.getCookie("quick" + q_i + "_icon") != "") {
+               //in_html = in_html + '<li class="swiper-slide"><a href="' + _AU.cookie.getCookie("quick" + q_i + "_url") + '" title="' + _AU.cookie.getCookie("quick" + q_i + "_name") + '"><img src="/images/q_ico/' + _AU.cookie.getCookie("quick" + q_i + "_icon") + '.png" alt=""><p>' + _AU.cookie.getCookie("quick" + q_i + "_name") + '</p></a></li>\n';
+               in_html = in_html + '<li class="swiper-slide"><a href="' + com.nb_strEscapeXML(_AU.cookie.getCookie("quick" + q_i + "_url")) + '" title="' + com.nb_strEscapeXML(_AU.cookie.getCookie("quick" + q_i + "_name")) + '"><img src="/images/q_ico/' + com.nb_strEscapeXML(_AU.cookie.getCookie("quick" + q_i + "_icon")) + '.png" alt=""><p>' + com.nb_strEscapeXML(_AU.cookie.getCookie("quick" + q_i + "_name")) + '</p></a></li>\n';
+           }
+       }
+
+       
+       
+//        var rightQuick = document.getElementById("quickRight");
+//        rightQuick.innerHTML = in_html;
+       swiper.removeAllSlides();
+       swiper.appendSlide(in_html);
+       swiper.update();
+   }
+
+   function fn_QmnuSetting(searchVal) {
+        _AC.layer.open({
+            title : "퀵메뉴 설정"
+            ,id : "QmnuDiv"
+            ,method : "GET"
+            ,url : "/op/ko/cn/UOPKOCNA19?SchNm=" + encodeURI(searchVal)
+            ,width : "1200px"
+            ,height : "500px"
+            ,clsCb : function(){
+                fn_QmnuRefresh();
+            }
+       });
+
+   }
+
+   //sns 공유하기
+   function btnShareData(type){
+
+       var url = encodeURIComponent(document.location.href);
+       var title = encodeURI($("h1.tlt").text());
+       var shareURL = "";
+
+       if(type == "naver"){
+           shareURL = "https://share.naver.com/web/shareView?url="+ url + "&title=" + title;
+
+           window.open(shareURL, title, 'width=400, height=400, resizable=yes, scrollbars=yes');
+
+       }else if (type == "facebook"){
+           shareURL = "https://www.facebook.com/sharer.php?u="+ url + "&t=" + title;
+
+           window.open(shareURL, title, 'width=400, height=400, resizable=yes, scrollbars=yes');
+
+       }else if (type == "twitter"){
+           shareURL = "https://twitter.com/intent/tweet?url="+ url + "&text=" + title;
+
+           window.open(shareURL, title, 'width=400, height=400, resizable=yes, scrollbars=yes');
+       }else if (type =="kakao"){
+
+           //SDK 초기화 여부를 판단합니다.
+           console.log(Kakao.isInitialized());
+
+           var shareKakaoUrl = document.location.href;
+           var shareKakaoTitle = $("h1.tlt").text();
+
+           console.log("shareUrl : " + shareKakaoUrl);
+
+           Kakao.Link.sendDefault({
+               objectType : 'feed',
+               content : {
+                   title : shareKakaoTitle,
+                   description : shareKakaoTitle,
+                   imageUrl : "https://www.openfiscaldata.go.kr/images/logo_w.png",
+                   link : {
+                       mobileWebUrl : shareKakaoUrl ,
+                         webUrl :   shareKakaoUrl
+                   },
+               },
+               buttons :[
+                   {
+                       title : '웹으로 보기',
+                       link : {
+                           mobileWebUrl : shareKakaoUrl,
+                           webUrl : shareKakaoUrl
+                       }
+                   }
+               ]
+
+             });
+       }
+
+       //맞춤형수혜서비스 공유하기
+       var page = document.location.pathname.split('/').reverse()[0];
+       if(page == "UOPKOCTS11" || page == "UOPKOCTS12" || page == "UOPKOCTS13" || page == "UOPKOCTS14") {
+           fn_submit("updateShrCntUp");   //공유수 count
+       }
+   }
+
+
+   // history.pushState 제어에 의한 스크립트 추가 (뒤로가기 기능 보완)
+   window.onpopstate = function(event) {
+       history.back();
+   }
+   
+   // 퀵메뉴 설정 모달 close할때 설정으로 focus이동
+   function fn_modalClose(){
+            $("#quickMenuSettingIcon").focus();
+        }
+   
+   // 퀵메뉴 미등록시 초기화
+   function initQuickMenuLoad(){
+        var list = [
+            {
+                mnuName:"우리나라 재정현황" 
+                ,nmuUrl:"/op/ko/us/UOPKOUSA01"
+                ,mnuIcon:"UOPKOUSA01"
+            }
+            ,{
+                mnuName:"주요재정지표" 
+                ,nmuUrl:"/op/ko/sm/UOPKOSMA03"
+                ,mnuIcon:"UOPKOSMA03"
+            }
+            ,{
+                mnuName:"분야별지출"
+                ,nmuUrl:"/op/ko/sm/UOPKOSMA08"
+                ,mnuIcon:"UOPKOSMA08"
+            }
+            ,{
+                mnuName:"공지사항"
+                ,nmuUrl:"/op/ko/pc/UOPKOPCA02"
+                ,mnuIcon:"UOPKOPCA02"
+            }
+        ];
+
+        var quick_count = _AU.cookie.getCookie("quickCnt");
+        if (typeof quick_count == "undefined" || quick_count == null || quick_count == "") {
+            quick_count = 0;
+        }
+        if( quick_count > 0 ){
+            return;
+        }
+
+        for(var i = 0; i < list.length ; i++){
+            fn_addQuick(list[i].mnuName, list[i].nmuUrl, list[i].mnuIcon);
+        }
+        fn_QmnuRefresh();
+    }
+
+    // UOPKOCNA19.jsp 에 존재하는 함수 그대로 사용함. (팝업을 열지 않으면 해당 함수 미존재)
+    function fn_addQuick(mnuName, nmuUrl, mnuIcon) {
+        var quick_count = _AU.cookie.getCookie("quickCnt");
+        if (typeof quick_count == "undefined" || quick_count == null || quick_count == "") {
+            quick_count = 0;
+        }
+
+        var quick_action_count = 0;
+        //빈 자리가 있는지 확인
+        for (var q_i = 1; q_i <= 8; q_i++) {
+            if (typeof _AU.cookie.getCookie("quick" + q_i + "_icon") == "undefined" 
+                || _AU.cookie.getCookie("quick" + q_i + "_icon") == null
+                || _AU.cookie.getCookie("quick" + q_i + "_icon") == "") {
+                quick_action_count = q_i;
+                break;
+            }
+        }
+
+        if (quick_count < 8) {
+            quick_count = Number(quick_count) + 1;
+           _AU.cookie.setCookie("quick" + quick_action_count + "_name", mnuName, new Date());
+           _AU.cookie.setCookie("quick" + quick_action_count + "_url", nmuUrl, new Date());
+           _AU.cookie.setCookie("quick" + quick_action_count + "_icon", mnuIcon, new Date());
+           _AU.cookie.setCookie("quickCnt", quick_count, new Date());
+        } 
+    }
+
+   </script>
+
+   <!-- JS (공통함수 관련 by 최병욱) -->
+   <script src="/js/common_op.js"></script>
+   <!-- JS (업무공통함수 관련) -->
+   <script src="/js/common_biz.js"></script>
+   <script>
+   (function(){
+       var args = { menuId : "658" };
+       biz.fn_init(args);
+   })();
+   // sns공유팝업
+   function fn_openPopsns(obj){
+       ui.popup.open('#snspop');
+       return false;
+   }
+   </script>
+
+<style type="text/css" data-fbcssmodules="css:fb.css.base css:fb.css.dialog css:fb.css.iframewidget">.fb_hidden{position:absolute;top:-10000px;z-index:10001}.fb_reposition{overflow:hidden;position:relative}.fb_invisible{display:none}.fb_reset{background:none;border:0px;border-spacing:0;color:#000;cursor:auto;direction:ltr;font-family:lucida grande,tahoma,verdana,arial,sans-serif;font-size:11px;font-style:normal;font-variant:normal;font-weight:400;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}.fb_reset>div{overflow:hidden}@keyframes fb_transform{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.fb_animate{animation:fb_transform .3s forwards}
+
+.fb_dialog{background:#525252b3;position:absolute;top:-10000px;z-index:10001}.fb_dialog_advanced{border-radius:8px;padding:10px}.fb_dialog_content{background:#fff;color:#373737}.fb_dialog_close_icon{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 0 transparent;cursor:pointer;display:block;height:15px;position:absolute;right:18px;top:17px;width:15px}.fb_dialog_mobile .fb_dialog_close_icon{left:5px;right:auto;top:5px}.fb_dialog_padding{background-color:transparent;position:absolute;width:1px;z-index:-1}.fb_dialog_close_icon:hover{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -15px transparent}.fb_dialog_close_icon:active{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -30px transparent}.fb_dialog_iframe{line-height:0}.fb_dialog_content .dialog_title{background:#6d84b4;border:1px solid #365899;color:#fff;font-size:14px;font-weight:700;margin:0}.fb_dialog_content .dialog_title>span{background:url(https://connect.facebook.net/rsrc.php/v4/yd/r/Cou7n-nqK52.gif) no-repeat 5px 50%;float:left;padding:5px 0 7px 26px}body.fb_hidden{height:100%;left:0;margin:0;overflow:visible;position:absolute;top:-10000px;transform:none;width:100%}.fb_dialog.fb_dialog_mobile.loading{background:url(https://connect.facebook.net/rsrc.php/v4/ya/r/3rhSv5V8j3o.gif) #fff no-repeat 50% 50%;min-height:100%;min-width:100%;overflow:hidden;position:absolute;top:0;z-index:10001}.fb_dialog.fb_dialog_mobile.loading.centered{background:none;height:auto;min-height:initial;min-width:initial;width:auto}.fb_dialog.fb_dialog_mobile.loading.centered #fb_dialog_loader_spinner{width:100%}.fb_dialog.fb_dialog_mobile.loading.centered .fb_dialog_content{background:none}.loading.centered #fb_dialog_loader_close{clear:both;color:#fff;display:block;font-size:18px;padding-top:20px}#fb-root #fb_dialog_ipad_overlay{background:#0006;inset:0;min-height:100%;position:absolute;width:100%;z-index:10000}#fb-root #fb_dialog_ipad_overlay.hidden{display:none}.fb_dialog.fb_dialog_mobile.loading iframe{visibility:hidden}.fb_dialog_mobile .fb_dialog_iframe{position:sticky;top:0}.fb_dialog_content .dialog_header{background:linear-gradient(from(#738aba),to(#2c4987));border-bottom:1px solid;border-color:#043b87;box-shadow:#fff 0 1px 1px -1px inset;color:#fff;font:700 14px Helvetica,sans-serif;text-overflow:ellipsis;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px;vertical-align:middle;white-space:nowrap}.fb_dialog_content .dialog_header table{height:43px;width:100%}.fb_dialog_content .dialog_header td.header_left{font-size:12px;padding-left:5px;vertical-align:middle;width:60px}.fb_dialog_content .dialog_header td.header_right{font-size:12px;padding-right:5px;vertical-align:middle;width:60px}.fb_dialog_content .touchable_button{background:linear-gradient(from(#4267B2),to(#2a4887));background-clip:padding-box;border:1px solid #29487d;border-radius:3px;display:inline-block;line-height:18px;margin-top:3px;max-width:85px;padding:4px 12px;position:relative}.fb_dialog_content .dialog_header .touchable_button input{background:none;border:none;color:#fff;font:700 12px Helvetica,sans-serif;margin:2px -12px;padding:2px 6px 3px;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px}.fb_dialog_content .dialog_header .header_center{color:#fff;font-size:16px;font-weight:700;line-height:18px;text-align:center;vertical-align:middle}.fb_dialog_content .dialog_content{background:url(https://connect.facebook.net/rsrc.php/v4/y9/r/jKEcVPZFk-2.gif) no-repeat 50% 50%;border:1px solid #4A4A4A;border-bottom:0;border-top:0;height:150px}.fb_dialog_content .dialog_footer{background:#f5f6f7;border:1px solid #4A4A4A;border-top-color:#ccc;height:40px}#fb_dialog_loader_close{float:left}.fb_dialog.fb_dialog_mobile .fb_dialog_close_icon{visibility:hidden}#fb_dialog_loader_spinner{animation:rotateSpinner 1.2s linear infinite;background-color:transparent;background-image:url(https://connect.facebook.net/rsrc.php/v4/y2/r/onuUJj0tCqE.png);background-position:50% 50%;background-repeat:no-repeat;height:24px;width:24px}@keyframes rotateSpinner{0%{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.fb_iframe_widget{display:inline-block;position:relative}.fb_iframe_widget span{display:inline-block;position:relative;text-align:justify}.fb_iframe_widget iframe{position:absolute}.fb_iframe_widget_fluid_desktop,.fb_iframe_widget_fluid_desktop span,.fb_iframe_widget_fluid_desktop iframe{max-width:100%}.fb_iframe_widget_fluid_desktop iframe{min-width:220px;position:relative}.fb_iframe_widget_lift{z-index:1}.fb_iframe_widget_fluid{display:inline}.fb_iframe_widget_fluid span{width:100%}
+</style></head>
+<body>
+
+
+
+<style>
+
+template {
+  display: none;
+}
+
+
+/* layer_pop */
+.layer_pop_box {display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9999; overflow: auto; padding: 40px; background-color: rgba(0,0,0,0.8); font-size: 0; text-align: center;}
+.layer_pop_box:after {content: ''; display: inline-block; height: 100%; vertical-align: middle;}
+.layer_pop {display: inline-block; position: relative; width: 100%; max-width: 1280px; max-height: 100%; padding: 30px 60px; background-color: #fff; font-size: 15px; text-align: left; vertical-align: middle; box-shadow: 0 10px 20px rgba(0,0,0,0.5); border-radius:16px;}
+/* .layer_pop.area {width: auto; max-width: none;} */
+.popup__infobox{padding: 15px 0;}
+.layer_con_box {overflow: auto; height: 100%; /* padding: 0 20px; */ /* padding 은 스크롤영역을 주기 위함임. */}
+.layer_pop_box.dep2 {background-color: rgba(0,0,0,0.3);}
+.layer_pop_box.dep2 .layer_pop {left: 20px; top: 20px;}
+.layer_pop_tit {margin-bottom: 30px; font-size: 38px; font-weight: 700; text-align: center;}
+.layer_pop_sub_txt {font-size: 20px; text-align: center; word-break: break-all; margin-top: 20px;}
+.layer_pop .bull_list.dot > li:before {top: 9px;}
+.layer_pop .today_chk_area {position: relative; padding: 17px 30px; border-top: 1px solid #e2e2e2;}
+.layer_pop .today_chk_area .btn {position: absolute; right: 30px; top: 50%; width: 52px; line-height: 30px; margin-top: -15px; background-color: #707378; color: #fff; font-weight: 300; text-align: center; transition: all 0.3s;}
+.layer_pop .today_chk_area .btn:hover, .layer_pop .today_chk_area .btn:focus {background-color: #37383a;}
+.layer_pop_close {position: absolute; right: 0; top: 0; width: 50px; height: 50px; background: url('/images/layer/layer_close.svg') center no-repeat; transition: all 0.3s;}
+.layer_pop_close:hover {background-color: rgba(0,0,0,0.25);}
+
+.layer_btn_box {margin-top: 40px; font-size: 0; text-align: center;}
+.layer_btn {display: inline-block; position: relative; overflow: hidden; min-width: 120px; height: 52px; line-height: 50px; margin: 3px 8px; padding: 0 20px; background-color: #fff; border: 1px solid #111; border-radius: 6px; font-size: 16px; text-align:center; vertical-align: top; transition:all 0.3s;}
+.layer_btn:first-child {margin-left: 0;}
+.layer_btn:last-child {margin-right: 0;}
+.layer_btn:before {content: ''; display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; transition: all 0.5s; opacity: 1; transform: translate(-13%,-190%) rotate(-10deg); border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgba(255,255,255,1); background-color: rgba(255,255,255,0.45);}
+.layer_btn:hover:before {opacity: 0; -ms-transform: translate(0,0); transform: translate(0,0);}
+.layer_btn:hover, .common_btn:focus, .common_btn.selected {background-color: #111; color: #fff !important;}
+.layer_btn.pd {width: auto; padding: 0 20px;}
+.layer_btn.fl {float: left;}
+.layer_btn .ico {display: inline-block; padding-right: 25px; background: url('/images/layer/new_win_ico.png') right center/14px no-repeat;}
+.layer_btn .ico_l {display: inline-block; padding-left: 25px; background: url('/images/layer/new_win_ico.png') 0 center/14px no-repeat;}
+
+.layer_btn.left {float: left;}
+.layer_btn.prev {float: left; border-color: #696969; color: #696969;}
+.layer_btn.prev:hover, .common_btn.prev:focus, .common_btn.prev.selected {background-color: #696969;}
+.layer_btn.next {border-color: #0E457A; color: #0E457A;}
+.layer_btn.next:hover, .common_btn.next:focus, .common_btn.next.selected {background-color: #0E457A;}
+.layer_btn.submit {background-color: #0E457A; border-color: #0E457A; color: #fff;}
+.layer_btn.submit:before {display: block;}
+.layer_btn.submit2 {background: transparent linear-gradient(180deg, #0E457A 0%, #07233D 100%) 0% 0% no-repeat; border-color: #0E457A; color: #fff;}
+.layer_btn.submit2:before {display: block;}
+.layer_btn.positive {border-color: #0E457A; color: #0E457A;}
+.layer_btn.positive:hover, .common_btn.positive:focus, .common_btn.positive.selected {background-color: #0E457A;}
+.layer_btn.out {border-color: #f00; color: #f00;}
+.layer_btn.out:hover, .common_btn.out:focus, .common_btn.out.selected {background-color: #f00;}
+
+.layer_each2 {margin-bottom: 40px;}
+.layer_each2:last-of-type {margin-bottom: 0;}
+
+.layer_agree_box {position: relative; overflow: auto; max-height: 360px; padding: 30px; background-color: #fff; border: 1px solid #d9d9d9; border-radius: 6px; line-height: 1.4;}
+.layer_agree_box.btn1_in {padding-right: 180px;}
+.agree_all_txt {font-size: 26px; font-weight: 700; word-break: keep-all;}
+
+.layer_pop_tit.alert {padding-top: 125px; background: url('../images/common/loading_alert.svg') center 0 no-repeat;}
+.common_btn_box.alert {margin-top: 40px;}
+
+.noti_pop_temp {position: fixed; background: #fff; z-index: 1000;}
+.noti_pop_bottom input.hide {op}
+.noti_pop_close {float: right;}
+
+@media only screen and (max-width: 721px){
+  .noti_pop_temp {width: 100% !important; left: 0 !important; top: 0 !important;}
+  .noti_con_box {height: auto !important;}
+  .noti_con_box img{width: 100% !important; height: 100% !important;}
+}
+.noti_pop_bottom{
+  position: relative;
+  width: 100%;
+  height: 35px;
+}
+.chk_each{
+  position: absolute;left: 0; bottom: 5px;}
+.noti_pop_close{
+  position: absolute;right: 5px;bottom: 5px;border: 1px solid #d2d2d2;font-size: 14px;line-height: 25px;font-weight: 500;padding: 0 10px;}
+
+</style>
+
+<script type="text/template" id="layer-template">
+  <article class="layerPopupW type2" id="{{= id}}" role="dialog" style="display: block;" tabindex="0">
+  <!-- layer_pop -->
+    <div class="layerPopup popup__infobox" style="width:{{= width}};height:{{= height}};">
+      <header class="popup__header">
+      {{ if(title){ }}
+        <h1>{{= title}}</h1>
+      {{ } }}
+    {{ if(showClsBtn){ }}
+        <button type="button" class="popClose" title="레이어팝업 닫기">닫기</button>
+    {{ } }}
+      </header>
+      <div class="popup__content">
+      </div>
+    </div>
+  <!-- // layer_pop -->
+  </article>
+</script>
+
+
+
+<script type="text/template" id="layer-template_temp">
+<article id="{{= id}}" class="layer_pop_box" tabindex="0" style="display: block;" >
+  <!-- layer_pop -->
+  <div class="layer_pop">    
+    <div class="layer_con_box" style="width:{{= width}};height:{{= height}};">
+      {{ if(title){ }}
+        <header class="popup__header">
+        <!-- <h4 class="layer_pop_tit"></h4> -->
+        <h1>{{= title}}</h1>
+        </header>
+      {{ } }}
+      <div class="layer_pop_con" ></div>
+    </div>
+    {{ if(showClsBtn){ }}
+      <button class="layer_pop_close" title="레이어팝업 닫기"></button>
+    {{ } }}
+  </div>
+  <!-- // layer_pop -->
+</article>
+</script>
+
+<script type="text/template" id="noti-template">  
+  <div id="{{= id}}" class="noti_pop noti_pop_temp" style="width:{{= width}};left:{{= left}};top:{{= top}};" >
+    <div class="noti_pop_bottom">
+        <span class="chk_each">
+         <input type="checkbox" id="c_{{= id}}" class="blind">
+         <label for="c_{{= id}}"><span class="vchkbox"></span>오늘 하루 이창을 열지 않음</label>
+        </span>
+        <button class="noti_pop_close"><span>닫기</span></button>
+    </div>
+    <div class="noti_con_box" style="height:{{= height}}">
+      
+    </div>
+  </div>
+</script>
+
+
+<script type="text/template" id="alert-template">
+<div id="{{= id}}" class="layerPopupW type2" tabindex="0" style="display: block;" role="dialog">
+  <!-- layer_pop -->
+  <div class="layerPopup popup__infobox" style="width: 700px;">
+    
+    <p class="layer_pop_sub_txt">{{= message}}</p>
+
+        <div class="common_btn_box">
+            <a href="javascript:return false;" class="btns btns-primary btns-sm common_btn next">확인</a>
+        </div>
+    
+    <button class="popClose" title="레이어팝업 닫기"></button>
+  </div>
+  <!-- // layer_pop -->
+</div>
+</script>  
+
+
+
+<script type="text/template" id="confirm-template">   
+<!-- layer_pop_box -->
+<div id="{{= id}}" class="layerPopupW type2" tabindex="0" style="display: block;">
+  <!-- layer_pop -->
+  <div class="layerPopup popup__infobox" style="width: 950px;">
+      {{ if(title){ }}
+        <h4 class="layer_pop_tit">{{= title}}</h4>
+      {{ } }}
+
+      <!-- 문구 필요 없을 시 sub_each2 태그 전체 삭제 -->
+      <!-- layer_each2 -->
+      <div class="layer_each2">
+        <p class="layer_pop_sub_txt">
+          {{= message}}
+        </p>
+      </div>
+      <!-- // layer_each2 -->
+
+      <div class="layer_agree_box">
+        <p class="agree_all_txt">{{= mainMsg}}</p>
+        <div class="layer_btn_box">
+          <a href="javascript:return false;" class="layer_btn out" data-layerclose="true">아니오</a>
+          <a href="javascript:return false;" class="layer_btn positive">예</a>
+        </div>
+      </div>
+    <button class="popClose"><span class="hide">레이어 창 닫기</span></button>
+  </div>
+  <!-- // layer_pop -->
+</div>
+<!-- // layer_pop_box -->
+
+</script> 
+
+  <div id="wrap">
+    <nav id="skipNav" class="focusLine">
+      <p><a href="#contents" title="본문 바로가기">본문 바로가기</a></p>
+      <p><a href="#gnb" title="주메뉴 바로가기">주메뉴 바로가기</a></p>
+    </nav>
+    <header id="header">
+      
+
+
+
+
+<script src="/js/common_op.js"></script>
+<script src="/js/sns/Kakao.js"></script>
+
+    <!-- <script src="/js/sns/naveridlogin_js_sdk_2.0.2.js"></script> -->
+    <script async="" defer="" crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+    <script src="https://static.nid.naver.com/js/naverLogin_implicit-1.0.3.js" charset="utf-8"></script>
+
+
+<script type="text/javascript" src="../../../js/search/search.js"></script>
+<script type="text/javascript">
+    /************************************************************************************************
+     * 전역 변수 영역
+     ************************************************************************************************/
+    var fv_dataGbMsgList = {};
+    var gv_langCd   = "ko";
+    var gv_menuId   = "658";
+    var gv_menuUrl  = "/op/ko/ds/UOPKODSA06";
+    /************************************************************************************************
+     * 화면 로딩 전/후 호출 함수
+     * [window.onload, window.onunload]
+     ************************************************************************************************/
+
+     $(document).ready(function () {
+           $(".bottomBtn").off('click').on('click', function() {
+               $("#calDtl").hide();
+
+               // 25.11.07 추가 접근성 대응
+               uiActiveElement?.focus();
+             });
+           fn_setCalArea();
+        
+         
+         $("#btnLogout").on("click", function(){
+             snsLogout();
+         });
+         
+         // sns 초기화 
+         snsInit();  
+         
+
+     });
+         
+     function snsInit(){
+         try{
+             // 페북init
+             FB.init({
+                 appId   : '607242286975838', //내 앱ID 입력
+                 cookie  : true,
+                 //autoLogAppEvents : true,
+                 xfbml   : true,
+                 version : 'v12.0' //그래프 api 버전으로 
+                 
+             });
+         }catch (e){
+             console.log('facebook 모듈 로딩 에러');
+             console.log(e);
+         }
+         
+         try{
+             // 카카오init
+             Kakao.init('c79c71982a99e2cd86bb9137f5abe857');             
+         }catch (e){
+             console.log('Kakao 모듈 로딩 에러');
+             console.log(e);
+         }
+         
+         // 네이버
+         
+         // 트위터
+     }
+     
+     //브라우저 종료시 snsLogout 처리
+     window.onunload = function(){
+         
+         var logoutType = "";
+         console.log("snsLogout : logoutType ==> " + logoutType);
+         try{
+             if(logoutType != "")
+             {
+                 snsLogout();
+             }
+         }catch (e){
+             console.log(e);
+         }
+     };
+     
+     
+     function snsLogout(){
+         var logoutType = "";
+         console.log(logoutType);
+         
+         if(logoutType == '01'){
+             //네이버 로그아웃
+             console.log("네이버 logoutType ");
+             logoutSession();
+             
+         }else if(logoutType == '03'){
+             
+             //카카오 로그아웃
+             var kakaoClientId = Kakao.Auth.getAppKey();
+             var kakaoLogoutRedirect = "https://www.openfiscaldata.go.kr/op/ko/cn/UOPKOCNZ07";
+             var kakaoLogoutUrl = "https://kauth.kakao.com/oauth/logout?client_id=" + kakaoClientId + "&logout_redirect_uri=" + kakaoLogoutRedirect;
+
+             window.open(kakaoLogoutUrl, "_blank", "scrollbars=yes, width=650, height=600");
+           
+         }else if(logoutType == '05'){
+             FB.getLoginStatus(function(res){
+                 console.log("facebook loginout status "+ res);
+                 if(res.status == "connected"){
+                     //페이스북 로그아웃
+                     FB.logout(function (res){
+                         console.log("페이스북 logoutType ");
+                     });                     
+                 }
+             });
+             
+             logoutSession();
+             
+         }else if(logoutType == '06'){
+             //트위터 로그아웃
+             console.log("트위터 logoutType ");
+             logoutSession();
+         }
+         
+         //로컬용 로그아웃
+         var logoutSystemMode = "prod";
+         if(logoutSystemMode != "prod"){
+             logoutSession();
+         }
+         
+     }
+     
+
+     var fn_setCalDetail = function(no){
+        window.uiActiveElement = document.activeElement;
+
+         $.ajax({
+             url: "/op/ko/cn/pfin/selectPfinSch",
+             headers : {
+                 'Content-Type' : 'application/json'
+             },
+             method:"post",
+             data:JSON.stringify({pfinSchMngNo:no})
+           })
+           .done(function (res, _, xhr) {
+               var vo = res.dvo;
+               var files = res.fileList;
+
+              $("#mainSchTitNm").text(vo.mainSchTitNm);
+              $("#ancDt").text(new Date(parseInt(vo.ancDt)).format("yyyy-MM-dd"));
+              $("#dtsDes").html(vo.dtsDes);
+
+              var bottomDown = $(".bottomDown");
+
+              if(vo.linkUrl != null){
+                  $(".link__list",bottomDown).empty();
+                  var a = $('<a/>');
+                  var li = $('<li/>');
+                  a.addClass("shortcut--link");
+                  a.attr("href",vo.linkUrl);
+                  a.attr("target", "_blank");
+                  a.attr("tabindex", "0");
+                  a.text(vo.linkUrl);
+                  li.append(a);
+                  $(".link__list",bottomDown).append(li);
+                  $(".link__list",bottomDown).show();
+              }else{
+                  $(".link__list",bottomDown).hide();
+              }
+
+               if(files != null){
+                  $(".down__list",bottomDown).empty();
+                  $.each(files,function(i, target){
+                      var li = $('<li/>');
+                      li.append($('<a href="javascript:void(0);" class="attachFile" title="다운로드" data-id="'+target.atchFileId+'" data-seq="'+target.atchFileSeq+'">'
+                              +target.ognAtchFileNm
+                              +'</a>').click(function (e) {
+                                  console.log("portal-header > fn_setCalDetail 20211103 11:13");
+                                  com.nb_fileDownload($(e.target).data("id"), $(e.target).data("seq"));
+                                }));
+                      $(".down__list",bottomDown).append(li);
+                  })
+                  $(".down__list",bottomDown).show();
+              }else{
+                  $(".down__list",bottomDown).hide();
+              }
+
+              $("#calDtl").show();
+              // 25.11.07 추가 접근성 대응 
+              $("#calDtl .info").attr('tabindex', 0).focus();
+
+            //   $('#calDtl .shortcut--link').focus();
+              $('#btnClose').click(function(){
+                  $('#tabmonth01').focus();
+              });
+           })
+
+     }
+     
+    function closeCalendar(){
+        $(".btnCalendar a").focus();
+        $(".btnCalendar a").attr('title', '캘린더 영역 열기')
+    }
+
+     var fn_setCalArea = function(){
+         var month = new Date().format('MM');
+         var date = new Date().format('yyyy-MM-dd');
+
+         $.ajax({
+             url: "/op/ko/cn/pfin/selectPfinSchList",
+             method:"post"
+           })
+           .done(function (res, _, xhr) {
+               var monList = $(".tabCalW > ul > li > h3 > a");
+               var schList = $(".tabCalW > ul > li > div");
+               if($.isArray(res)){
+                   $.each(monList, function(i,item){
+                       var len = $(item).attr("href").length;
+                       var mon = $(item).attr("href").substring(len-2, len);
+                       if(month == mon){
+                           $(item).parent().addClass("on");
+                       }
+                       $($(schList[i]).children("div")).children("ul").empty();
+                       var exist = false;
+                       $.each(res, function(idx, target){
+                           var classInfo ="";
+                           var dt = new Date(parseInt(target.ancDt)).format("yyyy-MM-dd");
+                           if(date == dt){
+                           }
+                           if(mon == target.mon){
+                               exist = true;
+                               $($(schList[i]).children("div")).children("ul")
+                               .append('<li '+classInfo+'><span class="date">'
+                                       +'</span><p class="txt"><a href="javascript:void(0)" onclick="fn_setCalDetail(\''+target.pfinSchMngNo+'\');" tabindex="0">'
+                                       +target.mainSchTitNm+'</a></p></li>');
+                           }
+                       });
+
+                       if(exist){
+                       }
+                       if(!exist){
+                           $($(schList[i]).children("div")).children("ul").append('<li><p class="txt">등록된 일정이 없습니다.</p></li>');
+                       }
+                   })
+
+               }
+           })
+     }
+
+
+
+    //페이지 이동 (간편검색, 생애주기, 분야별, 테마검색, 복합검색)
+    function fn_ph_onclickPage(url) {
+        com.nb_postPageUrl(url);
+    }
+    
+    //통합검색 조회
+    function fn_itg_search(sVal) {
+            var str_searchValue = "";
+            if (sVal == null || sVal == "") {
+                str_searchValue = $("input[name=searchKeyword]").val();
+            
+                if (str_searchValue == "") {
+                    _AC.alert.open("검색어를 입력해주세요.", function () {});
+                    return;
+                }
+            } else {
+                str_searchValue = sVal;
+            }
+            
+            location.href = "/op/ko/cn/UOPKOCNA04?query=" + str_searchValue;  
+    }
+    
+    
+    function fn_search() {
+        location.href = "/op/ko/cn/UOPKOCNA04"; 
+    }
+    function fn_langSet() {
+        /*
+        alert(navigator.language);
+        if (navigator.language == "ko") {
+            navigator.language = "en-US";
+        }
+        */
+        location.href = "/op/en/index";
+    }
+
+    
+    //로그인 세션 제거
+    function logoutSession(){
+        $.ajax({
+            url : "/op/ko/cn/snsLogout.do"
+          , method : "post"
+          , async: false
+          , contentType : "application/json"
+          , encoding  : "UTF-8"
+          , data : JSON.stringify() 
+          , success   : function(data) {
+              console.log("logoutSession 완료");
+              alert("인증해제가 완료되었습니다.");
+              
+              location.href='/';
+          }
+          , complete  : function(data) {
+          }
+          , error     : function(request, textStatus){
+              //alert(com.nb_getMessage("ESA0082", ['조회 중']));
+              alert("인증해제 중 오류가 발생하였습니다.");
+          }
+       });
+    }
+    function pressCheckHeader(sVal) {
+          if (event.keyCode == 13) {
+            return fn_itg_search(sVal);
+          }else{
+            return false;
+          }
+   }
+    
+    function pressCheckHeader2(sVal) {
+        if (event.keyCode == 13) {
+          return fn_itg_search2(sVal);
+        }else{
+          return false;
+        }
+ }
+    
+    
+    function fn_reload(){
+        var beforeUrl = "";
+        if(beforeUrl == null || beforeUrl == "" ){
+            location.href = "/";
+        }else{
+             location.href = beforeUrl;
+            
+        }
+    }
+ 
+//     열린재정 index 재정용어 검색 기능 추가 이규혁
+    function fn_itg_search2(sVal) {
+        var str_searchValue = "";
+        if (sVal == null || sVal == "") {
+            str_searchValue = $("input[name=cond_pfinWdNm]").val();
+        
+            if (str_searchValue == "") {
+                _AC.alert.open("검색어를 입력해주세요.", function () {});
+                return;
+            }
+        } else {
+            str_searchValue = sVal;
+        }
+        
+        location.href = "/op/ko/fd/UOPKOFDA40?pfinWdNm=" + str_searchValue;  
+}
+    function closeAllMenu(){
+        $(".btnAllMenu a").focus();
+    }
+    
+    
+</script>
+<div id="header-top-banner">
+    <img src="/images/images2024/flag.png" alt="">
+    <span class="txt">이 누리집은 대한민국 공식 전자정부 누리집입니다.</span>
+ </div>   
+<div class="inner">
+    <h1 class="logo">
+        <a href="/" title="열린재정 재정정보공개시스템">열린재정 재정정보공개시스템</a>
+    </h1>
+    <nav id="gnb">
+        <h2 class="blind">주메뉴</h2>
+        <ul class="acgnb_menu">
+        
+        
+            
+            
+            <li id="acsub_type1"><a href="javascript:return false;" title="알기쉬운재정">알기쉬운재정</a>
+                <div class="acsub acsub_type1" style="display: none;">
+                    <div class="acsub_inner">
+                    <div class="acsub_bg"></div>
+                    
+                        <div class="acsub_left">
+                            <p class="tlt">
+                                                            우리나라 <br> <span class="point">재정에  대해서<br>궁금   </span>하신가요?
+                            </p>
+                            <span class="txt">재정을 알기 쉽게 풀어 드립니다.</span>
+                        </div>
+                    
+                    
+                    
+                    
+                    
+                    
+                        <ul class="acsub_menu">
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정개요">재정개요</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/us/UOPKOUSA02">우리나라 재정 현황</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/us/UOPKOUSA08">중앙정부</a></li>
+                                    
+                                
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/us/UOPKOUSA29">중앙·지방정부 지표별 재정 규모</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정운용">재정운용</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/us/UOPKOUSA22">재정운용 절차</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA03">주요 재정 지표</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ui/UOPKOUIA08">한눈에 보는 결산</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/fd/UOPKOFDA27">국채발행 정보</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ui/UOPKOUIA01">국민관심 재정정보</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ui/UOPKOUIA12">내 월급은 어디에 쓰일까</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정교실">재정교실</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/ui/UOPKOUIA05">재정소개</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/bs/UOPKOBSA05">프로그램 예산제도 소개</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ui/UOPKOUIA10">동영상으로 배우는 재정</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ui/UOPKOUIA09">웹툰으로 배우는 재정</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ui/UOPKOUIA03">청소년 재정배움</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="https://finedu.mpb.go.kr" target="_blank">e재정배움 바로가기</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정이야기">재정이야기</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/ui/UOPKOUIA11">스토리가 있는 재정</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ui/UOPKOUIA14">재정이 MONEY</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ui/UOPKOUIA16">재정제도 이야기</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정해설">재정해설</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="https://openfiscaldata.livinai.com" target="_blank">열린재정, 열린질문</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/fd/UOPKOFDA40?pageIndex=1&amp;chosung1=가&amp;chosung2=나&amp;chosungId=kor_0&amp;searchText=">재정용어사전</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/fd/UOPKOFDA26">재정법령</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        </ul>
+                    
+                    </div>
+                </div></li>
+            
+        
+            
+            
+            <li id="acsub_type2"><a href="javascript:return false;" title="함께하는 재정">함께하는 재정</a>
+                <div class="acsub acsub_type2" style="display: none;">
+                    <div class="acsub_inner">
+                    <div class="acsub_bg"></div>
+                    
+                    
+                        <div class="acsub_left">
+                            <p class="tlt">지원 받을 수 있는<br> <span class="point">수혜 서비스</span>를<br>찾으시나요?
+                            </p>
+                            <span class="txt">생애주기별·분야별·테마별 <br>재정수혜정보를 검색해 <br>보실 수 있습니다.
+                            </span>
+                        </div>
+                    
+                    
+                    
+                    
+                    
+                        <ul class="acsub_menu">
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="내가 받을 서비스">내가 받을 서비스</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/ct/UOPKOCTS01">수혜서비스 소개</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ct/UOPKOCTS15">수혜서비스 검색</a></li>
+                                    
+                                
+                                    
+                                
+                                    
+                                
+                                    
+                                
+                                    
+                                
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="내가 만든 예산">내가 만든 예산</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/bc/UOPKOBCA03">국민참여예산</a></li>
+                                    
+                                
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="내가참여하는정부발주사업">내가참여하는정부발주사업</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/bg/UOPKOBGA01">정부구매예산 사업정보</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/bg/UOPKOBGA02">나라장터 조달정보</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        </ul>
+                    
+                    </div>
+                </div></li>
+            
+        
+            
+            
+            <li id="acsub_type3"><a href="javascript:return false;" title="국가재정">국가재정</a>
+                <div class="acsub acsub_type3" style="display: none;">
+                    <div class="acsub_inner">
+                    <div class="acsub_bg"></div>
+                    
+                    
+                    
+                        <div class="acsub_left">
+                            <p class="tlt"> <span class="point">국가재정 현황</span>을<br>알고 싶은가요?
+                            </p>
+                            <span class="txt">재정수입·재정지출·국가채무 등<br>상세한 국가재정 정보를<br> 제공합니다.
+                            </span>
+                        </div>
+                    
+                    
+                    
+                    
+                        <ul class="acsub_menu">
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정수입">재정수입</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA04">총수입</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA05">국세수입</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA06">국세외 수입</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정지출">재정지출</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA07">총지출</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA08">분야별지출</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA09">의무·재량지출</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA10">부처별 재정지출</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA11">부처별 세출예산/결산</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA12">비용의 성질별 분류</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA13">세계잉여금</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정수지">재정수지</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA14">중앙정부 재정수지</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="국가채무">국가채무</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA20">국가채무와 부채의 이해</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA17">국가채무(D1)</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA18">일반정부부채(D2)</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sm/UOPKOSMA19">공공부문부채(D3)</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정사업">재정사업</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/be/UOPKOBEA05">재정사업별 예산 시계열</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/be/UOPKOBEA01">재정사업 집행실적</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/bp/UOPKOBPA01">민간투자사업 현황</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="성과관리">성과관리</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/br/UOPKOBRA01">성과관리제도 소개</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/br/UOPKOBRA02">성과목표관리</a></li>
+                                    
+                                
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/br/UOPKOBRA05">핵심 재정사업 성과관리</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/br/UOPKOBRA03?offcCd=069">재정사업평가결과</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        </ul>
+                    
+                    </div>
+                </div></li>
+            
+        
+            
+            
+            <li id="acsub_type4"><a href="javascript:return false;" title="재정통계">재정통계</a>
+                <div class="acsub acsub_type4" style="display: none;">
+                    <div class="acsub_inner">
+                    <div class="acsub_bg"></div>
+                    
+                    
+                    
+                    
+                        <div class="acsub_left acsub__before">
+                            <p class="tlt">상세한<br> <span class="point">재정통계</span>를<br>보고 싶은가요?
+                            </p>
+                            <span class="txt">재정분석통계, 경제통계,<br> 국제비교통계를 제공합니다.
+                            </span>
+                        </div>
+                    
+                    
+                    
+                        <ul class="acsub_menu">
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정분석통계">재정분석통계</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/ss/UOPKOSSA01">통계 제공 현황</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sd/UOPKOSDA01">재정상세통계</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sc/UOPKOSCA01">시계열 통계 분석</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="경제통계지표">경제통계지표</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/es/UOPKOESA01">한국은행 100대 지표</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/es/UOPKOESA02">통계청 주요 지표</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="국제비교통계">국제비교통계</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/es/UOPKOESA03">IMF 지표</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ug/UOPKOUGA02">IMF 정부재정통계</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/es/UOPKOESA04">OECD 지표</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ug/UOPKOUGA01">OECD 공공부문통계</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ul/UOPKOULA05">World Bank 지표</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ul/UOPKOULA06">WTO 지표</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ul/UOPKOULA07">UN 지표</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/ug/UOPKOUGA08">G20 주요통계</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        </ul>
+                    
+                    </div>
+                </div></li>
+            
+        
+            
+            
+            <li id="acsub_type5"><a href="javascript:return false;" title="재정자료‧분석실">재정자료‧분석실</a>
+                <div class="acsub acsub_type5" style="display: none;">
+                    <div class="acsub_inner">
+                    <div class="acsub_bg"></div>
+                    
+                    
+                    
+                    
+                    
+                        <div class="acsub_left">
+                            <p class="tlt">상세한<br> <span class="point">재정자료와 분석</span>이<br>필요하세요?
+                            </p>
+                            <span class="txt">필요한 재정자료를 제공하고<br> 분석방법을 알려드립니다.
+                            </span>
+                        </div>
+                    
+                    
+                        <ul class="acsub_menu">
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정자료">재정자료</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/bs/UOPKOBSA01">재정사업별 설명자료</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/fd/UOPKOFDA03">재정보고서 및 문서</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/fd/UOPKOFDA01">재정간행물</a></li>
+                                    
+                                
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정정보 공개">재정정보 공개</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="/op/ko/ds/UOPKODSA01">OPEN API</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/so/UOPKOSOA01">재정데이터 신청</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="javascript:return false;" title="재정정보 분석">재정정보 분석</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                    
+                                    <li><a href="https://edu.openfiscaldata.go.kr" target="_blank">재정분석 교육신청</a></li>
+                                    
+                                
+                                    
+                                    <li><a href="/op/ko/sb/UOPKOSBB01">데이터분석서비스(KODAS) 이용</a></li>
+                                    
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        </ul>
+                    
+                    </div>
+                </div></li>
+            
+        
+            
+            
+            <li id="acsub_type6"><a href="javascript:return false;" title="알림마당">알림마당</a>
+                <div class="acsub acsub_type6" style="display: none;">
+                    <div class="acsub_inner">
+                    <div class="acsub_bg"></div>
+                    
+                    
+                    
+                    
+                    
+                    
+                        <div class="acsub_left">                            <p class="tlt">국민의<br> <span class="point">관심과 소통</span>으로 <br>더 나은 서비스를 <br>제공해 드립니다.
+                            </p>
+                            <span class="txt">간편한 SNS 인증을 통해 <br>참여 하실 수 있습니다.
+                            </span>
+                        </div>
+                    
+                        <ul class="acsub_menu">
+                    
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="/op/ko/pc/UOPKOPCA02" title="공지사항">공지사항</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="/op/ko/pc/UOPKOPCA06" title="자주묻는 질문">자주묻는 질문</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="/op/ko/pc/UOPKOPCA16" title="Q&amp;A">Q&amp;A</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="/op/ko/pc/UOPKOPCA11" title="온라인 모니터링단">온라인 모니터링단</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="/op/ko/fd/UOPKOFDA29" title="재정관련 사이트">재정관련 사이트</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                            <li>
+                                <h3>
+                                    <a href="/op/ko/pc/UOPKOPCA21" title="설문조사">설문조사</a>
+                                </h3>
+                                <ul class="acsub_menu_list">
+                                
+                                </ul>
+                            </li>
+                        
+                    
+                        </ul>
+                    
+                    </div>
+                </div></li>
+            
+        
+        </ul>
+    </nav>
+    <!-- //gnb -->
+    <nav class="schMenu">
+        <ul>
+            <!-- 검색 추가 2021/08/18 -->
+            <li class="btnSearch">
+              <div class="searchForm"> 
+                <div class="schInput">
+                  <legend>통합검색</legend>
+                  <dl>
+                    <dt class="blind"><label for="searchKeyword">검색어를 입력</label></dt>
+                    <dd>
+                      <input type="text" id="searchKeyword" name="searchKeyword" class="ipTxt" title="검색어 입력" placeholder="검색어를 입력하세요." autocomplete="off" onkeyup="pressCheckHeader();">
+                    </dd>
+                  </dl>
+                </div>
+                <div class="schBtnW"><button type="submit" class="btnSch" onclick="fn_itg_search();">검색</button></div>
+              </div>        
+            </li>
+            <!-- 검색 추가 2021/08/18 -->
+            <!-- <li class="btnLogin"><a href="/op/ko/cn/UOPKOCNA06" title="로그인">로그인</a></li> -->
+                
+                
+                    
+                        <li class="btnLogin"><a href="/op/ko/cn/UOPKOCNA06" title="SNS 인증" id="btnLogin">SNS 인증</a></li>
+                    
+                    
+                 
+            <li class="btnLang"><a href="javascript:fn_langSet();" title="영문 사이트 이동">ENG</a></li>
+            <li class="btnSearch layout_mo"><a type="submit" class="btnSch" onclick="fn_search();">검색</a></li>
+            <li class="btnCalendar"><a href="javascript:void(0);" title="재정캘린더 열기">재정캘린더</a></li>
+            <li class="btnAllMenu"><a href="javascript:void(0);" title="전체메뉴 열기">전체메뉴</a></li>
+        </ul>
+    </nav>
+    <!-- //schMenu -->
+</div>
+<!-- //inner -->
+
+<!-- 
+<div class="schAreaF">
+    <div class="innerF">
+        <div class="searchForm">
+            <div class="schSelc">
+                <p class="title">통합검색</p>
+            </div>
+            <div class="schInput">
+                <legend>통합검색</legend>
+                <dl>
+                    <dt class="blind">
+                        <label for="searchKeyword">검색어를 입력</label>
+                    </dt>
+                    <dd>
+                        <input type="text" id="searchKeyword" name="searchWord" class="ipTxt"
+                            title="검색어 입력" placeholder="검색어를 입력하세요."
+                            autocomplete="off">
+                    </dd>
+                </dl>
+            </div>
+            <div class="schBtnW">
+                <button type="submit" class="btnSch" onclick="javascript:fn_itg_search('');">검색</button>
+            </div>
+        </div>
+        <div class="pSchList">
+            <strong class="title">인기 검색어</strong>
+            <ul>
+                <li><a href="javascript:fn_itg_search('재정');" class="link">재정</a></li>
+                <li><a href="javascript:fn_itg_search('코로나');" class="link">코로나</a></li>
+                <li><a href="javascript:fn_itg_search('테마통계');" class="link">테마통계</a></li>
+                <li><a href="javascript:fn_itg_search('2021 예산');" class="link">2021 예산</a></li>
+                <li><a href="javascript:fn_itg_search('재정통계');" class="link">재정통계</a></li>
+                <li><a href="javascript:fn_itg_search('재정연구분석');" class="link">재정연구분석</a></li>
+            </ul>
+        </div>
+        <div class="schList">
+            <div class="listCont lSchList">
+                <strong class="title">최근 검색어</strong>
+                <ul>
+                    <li><a href="javascript:void(0);" title="재정사업">재정사업</a>
+                        <a href="javascript:void(0);" class="delBtn" title="최근 검색어에서 삭제">삭제</a>
+                    </li>
+                    <li><a href="javascript:void(0);" title="재정통계">재정통계</a>
+                        <a href="javascript:void(0);" class="delBtn" title="최근 검색어에서 삭제">삭제</a>
+                    </li>
+                    <li><a href="javascript:void(0);" title="맞춤형 수혜서비스">맞춤형 수혜서비스</a>
+                        <a href="javascript:void(0);" class="delBtn" title="최근 검색어에서 삭제">삭제</a>
+                    </li>
+                    <li><a href="javascript:void(0);" title="자료실">자료실</a>
+                        <a href="javascript:void(0);" class="delBtn" title="최근 검색어에서 삭제">삭제</a>
+                    </li>
+                    <li><a href="javascript:void(0);" title="참여소통">참여소통</a>
+                        <a href="javascript:void(0);" class="delBtn" title="최근 검색어에서 삭제">삭제</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="listCont rSchList">
+                <strong class="title">추천검색어</strong>
+                <ol>
+                    <li><a href="javascript:void(0);"><span class="rankNum">1</span>통계 DB</a></li>
+                    <li><a href="javascript:void(0);"><span class="rankNum">2</span>3대 재정</a></li>
+                    <li><a href="javascript:void(0);"><span class="rankNum">3</span>중앙 재정</a></li>
+                    <li><a href="javascript:void(0);"><span class="rankNum">4</span>주요재정활동</a></li>
+                    <li><a href="javascript:void(0);"><span class="rankNum">5</span>재정수지</a></li>
+                </ol>
+            </div>
+        </div>
+        <div class="closeW schCloseBtn">
+            <a href="javascript:void(0);" class="btnClose">닫기</a>
+        </div>
+    </div>
+</div>
+-->
+<!-- //headerF -->
+
+<div class="calAreaW">
+    <div class="innerF">
+        <h2 class="title">재정일정 보기</h2>
+        <div class="tabMenuW tabCalW">
+            <ul>
+                <li>
+                    <h3 class="tabMenu">
+                        <a href="#tabmonth01">
+                            <p class="monthNum">1</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth01" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="tabMenu ">
+                        <a href="#tabmonth02">
+                            <p class="monthNum">2</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth02" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="tabMenu">
+                        <a href="#tabmonth03">
+                            <p class="monthNum">3</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth03" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="tabMenu on">
+                        <a href="#tabmonth04">
+                            <p class="monthNum">4</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth04" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="tabMenu">
+                        <a href="#tabmonth05">
+                            <p class="monthNum">5</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth05" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="tabMenu">
+                        <a href="#tabmonth06">
+                            <p class="monthNum">6</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth06" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="tabMenu">
+                        <a href="#tabmonth07">
+                            <p class="monthNum">7</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth07" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="tabMenu">
+                        <a href="#tabmonth08">
+                            <p class="monthNum">8</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth08" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="tabMenu">
+                        <a href="#tabmonth09">
+                            <p class="monthNum">9</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth09" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="tabMenu">
+                        <a href="#tabmonth10">
+                            <p class="monthNum">10</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth10" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="tabMenu">
+                        <a href="#tabmonth11">
+                            <p class="monthNum">11</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth11" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="tabMenu">
+                        <a href="#tabmonth12">
+                            <p class="monthNum">12</p>
+                            <p class="monthTxt">월</p>
+                        </a>
+                    </h3>
+                    <div id="tabmonth12" class="tabCon">
+                        <div class="tabConInfo">
+                            <ul class="weekList"><li><p class="txt">등록된 일정이 없습니다.</p></li></ul>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <!-- 리스트 클릭시 display:block -->
+        <div class="listCont" id="calDtl" style="display: none;">
+            <div class="info" tabindex="0">
+                <div class="top">
+                    <h4 class="listContTlt" id="mainSchTitNm"></h4>
+                </div>
+                <div class="cont">
+                    <p class="txt" id="dtsDes"></p>
+                </div>
+                <div class="bottomDown">
+                    <!-- 바로가기 링크 영역 -->
+                    <ul class="link__list">
+                    </ul>
+                    <!-- 첨부파일 다운로드 영역 -->
+                    <ul class="down__list">
+                    </ul>
+                </div>
+            </div>
+            <div class="bottomBtnW">
+                <button type="button" class="bottomBtn" id="calDtlBtn" tabindex="0">목록</button>
+            </div>
+        </div>
+        <div class="closeW calCloseBtn">
+            <a href="javascript:void(0);" class="btnClose" tabindex="0" onclick="closeCalendar();">닫기</a>
+        </div>
+    </div>
+    <!-- //headerF -->
+</div>
+<!-- //headerF -->
+
+<nav id="allMenu" class="allMenuW">
+    <!-- 로그인 전 -->
+    <ul class="allMenuUtil">
+        <li class="home"><a href="/" title="메인으로 가기">Home</a></li>
+        <li class="login"><a href="javascript:void(0);" title="SNS 인증">SNS 인증</a></li>
+        <li class="join"><a href="javascript:void(0);" title="회원가입">회원가입</a></li>
+        <li class="sitemap"><a href="javascript:void(0);" title="사이트맵">사이트맵</a></li>
+    </ul>
+
+    <!-- 로그인 후 -->
+    <!--
+      <ul class="allMenuUtil">
+        <li class="home"><a href="/" title="메인으로 가기">Home</a></li>
+        <li class="my"><a href="javascript:void(0);" title="">마이페이지</a></li>
+        <li class="logout"><a href="javascript:void(0);" title="로그아웃">로그아웃</a></li>
+        <li class="sitemap"><a href="javascript:void(0);" title="사이트맵">사이트맵</a></li>
+      </ul>
+      -->
+      
+      
+    <div class="allMenuF">
+        <form action="#">
+            <fieldset>
+                <legend>통합검색</legend>
+                <dl>
+                    <dt class="blind">
+                        <label for="searchKeywordM">검색어를 입력</label>
+                    </dt>
+                    <dd>
+                        <input type="text" id="searchKeywordM" name="searchKeyword" class="ipTxt" title="검색어 입력" placeholder="검색어를 입력하세요." autocomplete="off">
+                    </dd>
+                </dl>
+            </fieldset>
+            <p>
+                <button type="submit" class="btnSch">검색</button>
+            </p>
+        </form>
+    </div>
+    <!-- -->
+
+    <div class="allMenuInner">
+        <ul class="allMenu">
+        
+        
+            <li>
+                <a href="javascript:void(0);" class="" title="알기쉬운재정">알기쉬운재정</a>
+                <ul class="depth2">
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정개요">재정개요</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/us/UOPKOUSA02" title="우리나라 재정 현황">우리나라 재정 현황</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/us/UOPKOUSA08" title="중앙정부">중앙정부</a></li>
+                            
+                        
+                            
+                        
+                            
+                            <li><a href="/op/ko/us/UOPKOUSA29" title="중앙·지방정부 지표별 재정 규모">중앙·지방정부 지표별 재정 규모</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정운용">재정운용</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/us/UOPKOUSA22" title="재정운용 절차">재정운용 절차</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA03" title="주요 재정 지표">주요 재정 지표</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ui/UOPKOUIA08" title="한눈에 보는 결산">한눈에 보는 결산</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/fd/UOPKOFDA27" title="국채발행 정보">국채발행 정보</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ui/UOPKOUIA01" title="국민관심 재정정보">국민관심 재정정보</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ui/UOPKOUIA12" title="내 월급은 어디에 쓰일까">내 월급은 어디에 쓰일까</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정교실">재정교실</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/ui/UOPKOUIA05" title="재정소개">재정소개</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/bs/UOPKOBSA05" title="프로그램 예산제도 소개">프로그램 예산제도 소개</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ui/UOPKOUIA10" title="동영상으로 배우는 재정">동영상으로 배우는 재정</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ui/UOPKOUIA09" title="웹툰으로 배우는 재정">웹툰으로 배우는 재정</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ui/UOPKOUIA03" title="청소년 재정배움">청소년 재정배움</a></li>
+                            
+                        
+                            
+                            <li><a href="https://finedu.mpb.go.kr" target="_blank" title="e재정배움 바로가기">e재정배움 바로가기</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정이야기">재정이야기</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/ui/UOPKOUIA11" title="스토리가 있는 재정">스토리가 있는 재정</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ui/UOPKOUIA14" title="재정이 MONEY">재정이 MONEY</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ui/UOPKOUIA16" title="재정제도 이야기">재정제도 이야기</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정해설">재정해설</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="https://openfiscaldata.livinai.com" target="_blank" title="열린재정, 열린질문">열린재정, 열린질문</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/fd/UOPKOFDA40?pageIndex=1&amp;chosung1=가&amp;chosung2=나&amp;chosungId=kor_0&amp;searchText=" title="재정용어사전">재정용어사전</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/fd/UOPKOFDA26" title="재정법령">재정법령</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                </ul>
+            </li>
+        
+        
+        
+            <li>
+                <a href="javascript:void(0);" class="" title="함께하는 재정">함께하는 재정</a>
+                <ul class="depth2">
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="내가 받을 서비스">내가 받을 서비스</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/ct/UOPKOCTS01" title="수혜서비스 소개">수혜서비스 소개</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ct/UOPKOCTS15" title="수혜서비스 검색">수혜서비스 검색</a></li>
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="내가 만든 예산">내가 만든 예산</a>
+                        <ul class="depth3"> 
+                        
+                            
+                        
+                            
+                            <li><a href="/op/ko/bc/UOPKOBCA03" title="국민참여예산">국민참여예산</a></li>
+                            
+                        
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="내가참여하는정부발주사업">내가참여하는정부발주사업</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/bg/UOPKOBGA01" title="정부구매예산 사업정보">정부구매예산 사업정보</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/bg/UOPKOBGA02" title="나라장터 조달정보">나라장터 조달정보</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                </ul>
+            </li>
+        
+        
+        
+            <li>
+                <a href="javascript:void(0);" class="" title="맞춤형 수혜서비스">국가재정</a>
+                <ul class="depth2">
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정수입">재정수입</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA04" title="총수입">총수입</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA05" title="국세수입">국세수입</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA06" title="국세외 수입">국세외 수입</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정지출">재정지출</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA07" title="총지출">총지출</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA08" title="분야별지출">분야별지출</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA09" title="의무·재량지출">의무·재량지출</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA10" title="부처별 재정지출">부처별 재정지출</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA11" title="부처별 세출예산/결산">부처별 세출예산/결산</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA12" title="비용의 성질별 분류">비용의 성질별 분류</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA13" title="세계잉여금">세계잉여금</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정수지">재정수지</a>
+                        <ul class="depth3"> 
+                        
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA14" title="중앙정부 재정수지">중앙정부 재정수지</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="국가채무">국가채무</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA20" title="국가채무와 부채의 이해">국가채무와 부채의 이해</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA17" title="국가채무(D1)">국가채무(D1)</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA18" title="일반정부부채(D2)">일반정부부채(D2)</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sm/UOPKOSMA19" title="공공부문부채(D3)">공공부문부채(D3)</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정사업">재정사업</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/be/UOPKOBEA05" title="재정사업별 예산 시계열">재정사업별 예산 시계열</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/be/UOPKOBEA01" title="재정사업 집행실적">재정사업 집행실적</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/bp/UOPKOBPA01" title="민간투자사업 현황">민간투자사업 현황</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="성과관리">성과관리</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/br/UOPKOBRA01" title="성과관리제도 소개">성과관리제도 소개</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/br/UOPKOBRA02" title="성과목표관리">성과목표관리</a></li>
+                            
+                        
+                            
+                        
+                            
+                            <li><a href="/op/ko/br/UOPKOBRA05" title="핵심 재정사업 성과관리">핵심 재정사업 성과관리</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/br/UOPKOBRA03?offcCd=069" title="재정사업평가결과">재정사업평가결과</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                </ul>
+            </li>
+        
+        
+        
+            <li>
+                <a href="javascript:void(0);" class="" title="재정통계">재정통계</a>
+                <ul class="depth2">
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정분석통계">재정분석통계</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/ss/UOPKOSSA01" title="통계 제공 현황">통계 제공 현황</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sd/UOPKOSDA01" title="재정상세통계">재정상세통계</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sc/UOPKOSCA01" title="시계열 통계 분석">시계열 통계 분석</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="경제통계지표">경제통계지표</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/es/UOPKOESA01" title="한국은행 100대 지표">한국은행 100대 지표</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/es/UOPKOESA02" title="통계청 주요 지표">통계청 주요 지표</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="국제비교통계">국제비교통계</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/es/UOPKOESA03" title="IMF 지표">IMF 지표</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ug/UOPKOUGA02" title="IMF 정부재정통계">IMF 정부재정통계</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/es/UOPKOESA04" title="OECD 지표">OECD 지표</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ug/UOPKOUGA01" title="OECD 공공부문통계">OECD 공공부문통계</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ul/UOPKOULA05" title="World Bank 지표">World Bank 지표</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ul/UOPKOULA06" title="WTO 지표">WTO 지표</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ul/UOPKOULA07" title="UN 지표">UN 지표</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/ug/UOPKOUGA08" title="G20 주요통계">G20 주요통계</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                </ul>
+            </li>
+        
+        
+        
+            <li>
+                <a href="javascript:void(0);" class="on" title="재정자료‧분석실">재정자료‧분석실</a>
+                <ul class="depth2">
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정자료">재정자료</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/bs/UOPKOBSA01" title="재정사업별 설명자료">재정사업별 설명자료</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/fd/UOPKOFDA03" title="재정보고서 및 문서">재정보고서 및 문서</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/fd/UOPKOFDA01" title="재정간행물">재정간행물</a></li>
+                            
+                        
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정정보 공개">재정정보 공개</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="/op/ko/ds/UOPKODSA01" title="OPEN API">OPEN API</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/so/UOPKOSOA01" title="재정데이터 신청">재정데이터 신청</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    
+                    <!-- 3 depth 메뉴일 경우 -->  
+                    <li class="depth">
+                        <a href="javascript:void(0);" title="재정정보 분석">재정정보 분석</a>
+                        <ul class="depth3"> 
+                        
+                            
+                            <li><a href="https://edu.openfiscaldata.go.kr" target="_blank" title="재정분석 교육신청">재정분석 교육신청</a></li>
+                            
+                        
+                            
+                            <li><a href="/op/ko/sb/UOPKOSBB01" title="데이터분석서비스(KODAS) 이용">데이터분석서비스(KODAS) 이용</a></li>
+                            
+                        
+                        </ul>
+                    </li>
+                    
+                    
+                
+                
+                </ul>
+            </li>
+        
+        
+        
+            <li>
+                <a href="javascript:void(0);" class="" title="알림마당">알림마당</a>
+                <ul class="depth2">
+                
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    <li class="depth4"> 
+                        <a href="/op/ko/pc/UOPKOPCA02" title="공지사항">공지사항</a>
+                    </li>
+                    
+                    
+                    
+                
+                
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    <li class="depth4"> 
+                        <a href="/op/ko/pc/UOPKOPCA06" title="자주묻는 질문">자주묻는 질문</a>
+                    </li>
+                    
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    <li class="depth4"> 
+                        <a href="/op/ko/pc/UOPKOPCA16" title="Q&amp;A">Q&amp;A</a>
+                    </li>
+                    
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    <li class="depth4"> 
+                        <a href="/op/ko/pc/UOPKOPCA11" title="온라인 모니터링단">온라인 모니터링단</a>
+                    </li>
+                    
+                    
+                    
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    <li class="depth4"> 
+                        <a href="/op/ko/fd/UOPKOFDA29" title="재정관련 사이트">재정관련 사이트</a>
+                    </li>
+                    
+                    
+                    
+                
+                
+                
+                
+                
+                    <!-- 2 depth 메뉴일 경우 -->
+                    
+                    
+                    <li class="depth4"> 
+                        <a href="/op/ko/pc/UOPKOPCA21" title="설문조사">설문조사</a>
+                    </li>
+                    
+                    
+                    
+                
+                
+                </ul>
+            </li>
+        
+        
+        <li class="btnClose_group"><a href="javascript:void(0);" class="allMenu_btnClose" title="전체메뉴 닫기" style="cursor:pointer !important;" onclick="closeAllMenu();">전체메뉴 닫기</a></li>
+        </ul>
+        
+    </div>
+    <!-- allMenuInner -->
+</nav>
+<!-- //allMenu -->
+<div class="gnbBg"></div>
+<style>
+  #header-top-banner {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    background-color: #EDF1F5;
+  }
+  #header-top-banner img {
+    width: 24px;
+    height: 16px;
+  }
+  #header-top-banner .txt{
+    position: relative;
+    font-size: 15px;
+    margin-left: 5px;
+  }
+</style>
+
+    </header>
+    <section id="container">
+      <div id="contents">
+        <div class="contents-top">
+          <div class="path">
+            <div class="inner">
+              <div id="header_menu_title" class="breadCrumb">
+                <a href="/" class="home" title="메인으로 가기">Home</a>
+                
+                
+                
+                
+                <a href="/op/ko/ds/UOPKODSA01" title="재정자료‧분석실">재정자료‧분석실</a>
+                
+                
+                
+                <a href="/op/ko/ds/UOPKODSA01" title="재정정보 공개">재정정보 공개</a>
+                
+                
+                
+                <a href="/op/ko/ds/UOPKODSA01" title="OPEN API">OPEN API</a>
+                
+                
+                <!-- <strong>공지사항</strong> -->
+              </div>
+              <div class="shareBtnWrap">
+                <button type="button" class="shareBtn">공유 버튼보기</button><!-- //모바일용 버튼 -->
+                <ul>
+                  <!-- <li><a href="javascript:btnShareData('twitter');">트위터</a></li>
+                  <li><a href="javascript:btnShareData('facebook');">페이스북</a></li> -->
+                  <li><a href="javascript:void(0);" id="shareTwitter" class="twitter" title="트위터 공유 새창열림" traget="_blank">(Twitter)</a></li>
+                  <li><a href="javascript:void(0);" id="shareFacebook" class="facebook" title="페이스북 공유 새창열림" traget="_blank">페이스북</a></li>
+                  <li><a href="javascript:void(0);" id="shareKakao" class="kakao" title="카카오톡 공유 새창열림" traget="_blank">카카오톡</a></li>
+                  <li><a href="javascript:void(0);" id="shareNaver" class="naver" title="네이버 공유 새창열림" traget="_blank">네이버</a></li>
+                  <!-- 이메일 발송 솔루션 or PCRM(메일 발송엔진) 셋팅 없이는 불가  확인후 기능 구현 -->
+                <!-- <li>>이메일</a></li> -->
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="utility">
+            <button type="button" class="prevBtn" onclick="history.back()">이전</button>
+            <button type="button" class="shareBtn" onclick="fn_openPopsns(this);">공유하기</button>
+          </div>
+        </div>
+        <section class="section" id="mainSection">
+            
+
+
+
+<!-- 그리드 스타일 커스텀 추가 -->
+<link href="/css/grid_custom.css" rel="stylesheet">
+
+<script type="text/javascript">
+/************************************************************************************************
+* 전역 변수 영역
+************************************************************************************************/
+//리얼 그리드 관련 전역변수
+var fv_gridList;
+var fv_pcLayout = [ "odtNm", "rlsSvIxNm", "dtaLoadPrdCd", "ofdMngOgNm" ];
+var fv_moLayout = [ {
+    direction : "vertical",
+    width : 400,
+    items : [ "odtNm", {
+        direction : "horizontal",
+        items : [ {
+            column : "rlsSvIxNm",
+            width : 400
+        }, {
+            column : "dtaLoadPrdCd",
+            width : 400
+        }, {
+            column : "ofdMngOgNm",
+            width : 400
+        } ]
+    } ]
+} ];
+
+/************************************************************************************************
+* 화면 로딩 전/후 호출 함수
+* [window.onload, window.onunload]
+************************************************************************************************/
+// 화면 로딩시 이벤트
+window.onload = function() {
+    fn_init();
+    setTimeout(function(){
+        if ($(window).width() <= 720) {
+              fv_gridList.getView().header.visible = false
+              fv_gridList.getView().setColumnLayout(fv_moLayout)
+          } else {
+              fv_gridList.getView().setColumnLayout(fv_pcLayout)
+              fv_gridList.getView().header.visible = true
+          }
+      },100)
+   /*  $("#searchText").focus(); */
+    
+}
+
+$(window).resize(function () {
+    if ($(window).width() <= 720) {
+        fv_gridList.getView().header.visible = false
+        fv_gridList.getView().setColumnLayout(fv_moLayout)
+    } else {
+        fv_gridList.getView().setColumnLayout(fv_pcLayout)
+        fv_gridList.getView().header.visible = true
+    }
+});
+
+//초기 화면 셋팅
+function fn_init() {
+	
+    if(com.nb_isNull("")){
+        $("#searchForm input[name=pageIndex]").val(1);
+    }
+
+    // 리얼 그리드 객체 생성
+    fv_gridList = new Grid("#gridTable");
+
+    // 리얼그리드 조건 셋팅
+    fv_gridList.setSearch('#searchForm');
+    fv_gridList.setTabelInfo("Open API 목록", "Open API 목록에 대한 재정데이터명, 서비스유형, 공표시기, 생산기관 정보를 제공합니다.");
+
+    // 조회조건 및 페이징 변환시 URL 적용
+    fv_gridList.setHistory(function(idx){
+        var url = location.href;
+
+        typeof idx != 'undefined' ? $("#searchForm input[name=pageIndex]").val(idx) : $("#searchForm input[name=pageIndex]").val(1);
+        var _params = "?" + $("#searchForm").serialize();
+
+        if(url.indexOf("?") > -1){
+            url = url.substr(0, url.indexOf("?"));
+        }else if(url.indexOf("#") > -1){
+            url = url.replace("#",'');
+        }
+
+        url = url + _params;
+        history.pushState(null,null,url);
+    });
+
+    // 리얼 그리드 페이징 셋팅
+    fv_gridList.setPaginate();
+    fv_gridList.setSearchPage($("#searchForm input[name=pageIndex]").val());
+
+    // 리얼 그리드 옵션 셋팅
+    fv_gridList.setOption({
+        indicator : {
+            visible : false
+        } ,
+        height      : 55,
+        autoHeight  : true,  //그리드 세로사이즈 자동조절
+        renderer : {
+        	  type:"link",
+        	  showTooltip : true
+        }
+    });
+
+    // 리얼 그리드 레이아웃 셋팅
+    fv_gridList.setLayout(fv_pcLayout, fv_moLayout);
+
+    // 리얼그리드 컬럼 추가
+    fv_gridList.setAddColumns([ {
+        fieldName : "odtId",
+        dataType : "text"
+    }, {
+        fieldName : "odtEpl",
+        dataType : "text",
+        renderer : {
+            type:"link",
+            showTooltip : true
+        }
+    } ]);
+
+    // 리얼그리드 컬럼 포맷 지정
+    fv_gridList.setFormat({
+        odtNm : function (grid, index, value, row) {
+            var windowWidth = $(window).width();
+            var titLength = windowWidth <= 720 ? 35 : 35;
+            var title = value.length > titLength ? value.substring(0, titLength) : value;
+            var epl = com.nb_isNull(row.odtEpl) ? "" :  ( row.odtEpl.length > titLength ? row.odtEpl.substring(0, titLength) : row.odtEpl );
+
+            return "<span><p class='bold' style='font-weight: bold;'>" + title + "</p><p>" + epl + "</p></span>";
+        },
+        rlsSvIxNm : function (grid, index, value, row) {
+            var html = "";
+
+            if(!com.nb_isNull(value)){
+                var arr = value.split(",");
+
+                $.each(arr, function(i){
+                    if(arr[i].substring(0, 1) == "T" || arr[i].substring(0, 1) == "S"){
+                        html += "<button class='btnS colWh'>SHEET</button>";
+                    } else if(arr[i].substring(0, 1) == "C"){
+                        html += "<button class='btnS colWh'>CHART</button>";
+                    } else if(arr[i].substring(0, 1) == "M"){
+                        html += "<button class='btnS colWh'>MAP</button>";
+                    } else if(arr[i].substring(0, 1) == "F"){
+                        html += "<button class='btnS colWh'>FILE</button>";
+                    } else if(arr[i].substring(0, 1) == "L"){
+                        html += "<button class='btnS colWh'>LINK</button>";
+                    } else if(arr[i].substring(0, 1) == "A"){
+                        html += "<button class='btnS colWh'>Open API</button>";
+                    }
+                });
+            }
+
+            return html;
+        }
+    });
+
+    // 리얼그리드 클릭 이벤트 셋팅 (상세 페이지 이동)
+    fv_gridList.onClick(function (grid, info) {
+        var cellType = info.cellType;
+        if (cellType != "header" && cellType != "gridEmpty") {
+            var data = fv_gridList.getData(info.dataRow);
+            location.href = "/op/ko/sd/UOPKOSDA01?odtId=" + data.odtId;
+        }
+    });
+    
+    fv_gridList.onKeyDown(function(grid, event){
+        if( event.key == "Enter" ) {
+            var row = grid.getCurrent().itemIndex;
+            if( row > -1 ) {  
+                var params = "";
+
+                // 그리드의 데이터 중 key에 해당되는 값을 셋팅함.
+                var keys   = [ 'odtId'];
+                var data   = fv_gridList.getData(row);
+                $.each(data, function (key, target) {
+                    if( keys.indexOf(key) >= 0 ) {
+                        if( !com.nb_isNull(target) ) {
+                            if( !com.nb_isNull(params) ) {
+                                params += "&";
+                            }
+                            params += key + "=" + target;
+                        }
+                    }
+                });
+
+                // 조건 셋팅
+                var key, value;
+                $("#searchForm").serializeArray().forEach(function (i) {
+                    key   = i.name;
+                    value = i.value;
+                    if( key == "pageIndex" ) {
+                        value = $(".grid-page__item-selected").text();
+                    }
+                    params += "&" + key + "=" + value;
+                })
+
+                if(!com.nb_isNull(grid.getSortedFields())){ //그리드 sort 유지조건 parameter 추가
+                    params += "&odtId=" + grid.getSortedFields()[0].odtId; //sort 컬럼명
+                }
+
+                location.href = "/op/ko/sd/UOPKOSDA01?" + params;
+            }
+            
+        }
+    });
+    // 리얼 그리드 데이터 조회
+    fv_gridList.load();
+
+    
+}
+
+/************************************************************************************************
+* Transaction 호출 함수 정의
+* [기본함수명 : fn + (구분단어) + submit]
+************************************************************************************************/
+// transaction 처리 전 validation 체크
+function fn_beforeSubmit(svcId) {
+    // OPEN API 서비스 목록 조회
+    if( svcId === "selectOpenApiList" ) {
+
+    }
+    return true;
+}
+
+// transaction 처리
+function fn_submit(svcId) {
+    // transaction 처리 전 validation 체크
+    if( !fn_beforeSubmit(svcId) ) {
+        return;
+    }
+
+    // OPEN API 목록 조회
+    if( svcId === "selectOpenApiList" ) {
+        $("#searchForm").submit();
+    }
+}
+
+/************************************************************************************************
+* 콜백 함수 정의
+* [기본함수명 : fn_callback + (구분단어)]
+************************************************************************************************/
+
+/************************************************************************************************
+* 팝업호출 함수 정의
+* [기본함수명 : fn_openPop + (구분단어)]
+************************************************************************************************/
+
+/************************************************************************************************
+* 사용자 함수 정의 영역
+* [기본함수명 : fn_ + (구분단어)]
+************************************************************************************************/
+
+/************************************************************************************************
+* 컴포넌트 이벤트 함수 정의
+* [기본함수명 : fn_ + 이벤트 명칭 or (구분단어)]
+************************************************************************************************/
+//검색 버튼 클릭
+function fn_search() {
+    fn_submit("selectOpenApiList");
+}
+
+</script>
+
+<h1 class="tlt tltBg tltBg04">Open API</h1>
+
+<nav class="subgnb-Wrap ">
+    <div class="inner">
+        <ul>
+            <li><a href="/op/ko/ds/UOPKODSA01" title="Open API란">Open API란</a></li>
+            <li><a href="/op/ko/ds/UOPKODSA03" title="인증키 발급">인증키 발급</a></li>
+            <li><a href="/op/ko/ds/UOPKODSA04" title="인증키 목록">인증키 목록</a></li>
+            <li><a href="/op/ko/ds/UOPKODSA05" title="인증키 이용내역">인증키 이용내역</a></li>
+            <li><a href="/op/ko/ds/UOPKODSA06" class="on" title="Open API 목록 선택됨">Open API 목록</a></li>
+            <li><a href="/op/ko/ds/UOPKODSA07" title="활용사례">활용사례</a></li>
+        </ul>
+    </div>
+</nav>
+<div class="inner">
+    <div class="tblW grid_table-list">
+        <div class="api-list-top">
+            <div class="sub_tit--wrap">
+                <h2 class="tbl_tlt--sub tit-api-list no-border">Open API 목록</h2>
+            </div>
+            <div class="api-list-right sch_right">
+                <div class="api_sch_form schF">
+                    <form id="searchForm" method="post" action="/op/ko/ds/selectOpenApiList.do">
+                        <fieldset>
+                        <legend>Open API 목록 검색</legend>
+                            <label for="searchDiv" class="blind">Open API 목록검색 선택</label>
+                            <select id="searchDiv" name="searchDiv" class="selBox api-selBox-sm selectD">
+                                <option value="odtNm">재정데이터명</option>
+                                <option value="odtEpl">설명</option>
+                                <option value="ofdMngOgNm">생산기관</option>
+                            </select>
+                            <label for="searchText" class="blind">검색어입력</label>
+                            <input type="text" id="searchText" name="searchText" class="ipTxt" value="" title="검색어입력" placeholder="검색어를 입력하세요.">
+                            <input type="hidden" name="ofdSysDivCd" value="K">
+                            <input type="hidden" name="pageIndex" value="1">
+
+                            <button type="button" onclick="fn_search();" class="btnM">검색</button>
+                        </fieldset>
+                    </form>
+                </div>
+            </div>
+        </div> <!-- //api-list-top -->
+
+        <p class="tbl-total">총&nbsp;<strong>167</strong>건</p><div id="gridView" style="height: 662px;"><div tabindex="0" class="rg-root rg-grid" style="position: relative; width: 100%; height: 100%; box-sizing: border-box; overflow: hidden; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><div class="" style="position: absolute; box-sizing: border-box; cursor: default; left: 0px; top: 0px; width: 0px; height: 0px;"><div style="position: absolute; box-sizing: border-box; overflow: hidden !important; left: 0px; top: 0px; width: 1366px; height: 661px;"><div class="" style="position: absolute; box-sizing: border-box; left: 0px; top: 0px; width: 0px; height: 0px;"><div class="" style="position: absolute; box-sizing: border-box; left: 0px; top: 0px; width: 1366px; height: 661px;"><div class="rg-body" style="position: absolute; box-sizing: border-box; overflow: hidden; left: 0px; top: 55px; width: 1366px; height: 606px;"><table role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;"><strong>Open API 목록</strong><span>Open API 목록에 대한 재정데이터명, 서비스유형, 공표시기, 생산기관 정보를 제공합니다.</span></caption><thead><tr role="row" style="border: 0px !important;"><th scope="col" style="margin: 0px !important; padding: 0px !important; font-size: 0px !important; line-height: 0px !important; height: 0px; width: 621px;">재정데이터명</th><th scope="col" style="margin: 0px !important; padding: 0px !important; font-size: 0px !important; line-height: 0px !important; height: 0px; width: 310px;">서비스 유형</th><th scope="col" style="margin: 0px !important; padding: 0px !important; font-size: 0px !important; line-height: 0px !important; height: 0px; width: 187px;">공표시기</th><th scope="col" style="margin: 0px !important; padding: 0px !important; font-size: 0px !important; line-height: 0px !important; height: 0px; width: 248px;">생산기관</th></tr></thead><tbody><tr role="row" aria-rowindex="2" class=" rg-data-row" style="height: 55px;"><td role="gridcell" class="rg-data-cell grid-cell__left rg-data-readonly-cell"><div class="rg-renderer" style="width: 620px; overflow: hidden; max-height: 54px;"><span><p class="bold" style="font-weight: bold;">재정수입구조(본예산총수입기준)</p><p>본예산의 총수입 기준의 회계별, 세목별 수입구조 현황 정보입니다</p></span></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 309px; overflow: hidden; max-height: 54px;"><button class="btnS colWh">SHEET</button><button class="btnS colWh">Open API</button></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 186px; overflow: hidden; max-height: 54px;">연간</div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 247px; overflow: hidden; max-height: 54px;">한국재정정보원</div></td></tr><tr role="row" aria-rowindex="3" class=" rg-data-row rg-alternate-row" style="height: 55px;"><td role="gridcell" class="rg-data-cell grid-cell__left rg-data-readonly-cell"><div class="rg-renderer" style="width: 620px; overflow: hidden; max-height: 54px;"><span><p class="bold" style="font-weight: bold;">국세수입추이</p><p>국세는 내국세(소득세, 법인세, 부가가치세 등 8개)와 관세, </p></span></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 309px; overflow: hidden; max-height: 54px;"><button class="btnS colWh">SHEET</button><button class="btnS colWh">Open API</button></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 186px; overflow: hidden; max-height: 54px;">연간</div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 247px; overflow: hidden; max-height: 54px;">한국재정정보원</div></td></tr><tr role="row" aria-rowindex="4" class=" rg-data-row" style="height: 55px;"><td role="gridcell" class="rg-data-cell grid-cell__left rg-data-readonly-cell"><div class="rg-renderer" style="width: 620px; overflow: hidden; max-height: 54px;"><span><p class="bold" style="font-weight: bold;">조세부담률및국민부담률추이</p><p>국민 부담 현황 정보입니다.</p></span></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 309px; overflow: hidden; max-height: 54px;"><button class="btnS colWh">SHEET</button><button class="btnS colWh">Open API</button></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 186px; overflow: hidden; max-height: 54px;">연간</div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 247px; overflow: hidden; max-height: 54px;">한국재정정보원</div></td></tr><tr role="row" aria-rowindex="5" class=" rg-data-row rg-alternate-row" style="height: 55px;"><td role="gridcell" class="rg-data-cell grid-cell__left rg-data-readonly-cell"><div class="rg-renderer" style="width: 620px; overflow: hidden; max-height: 54px;"><span><p class="bold" style="font-weight: bold;">일반·특별회계세외수입추이</p><p>정부 세외수입 중 회계별 세외수입금 현황 정보입니다.</p></span></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 309px; overflow: hidden; max-height: 54px;"><button class="btnS colWh">SHEET</button><button class="btnS colWh">Open API</button></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 186px; overflow: hidden; max-height: 54px;">연간</div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 247px; overflow: hidden; max-height: 54px;">한국재정정보원</div></td></tr><tr role="row" aria-rowindex="6" class=" rg-data-row" style="height: 55px;"><td role="gridcell" class="rg-data-cell grid-cell__left rg-data-readonly-cell"><div class="rg-renderer" style="width: 620px; overflow: hidden; max-height: 54px;"><span><p class="bold" style="font-weight: bold;">기금수입추이</p><p>정부 세외수입 중 수입관명에 따른 세외수입금 현황 정보입니다.</p></span></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 309px; overflow: hidden; max-height: 54px;"><button class="btnS colWh">SHEET</button><button class="btnS colWh">Open API</button></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 186px; overflow: hidden; max-height: 54px;">연간</div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 247px; overflow: hidden; max-height: 54px;">한국재정정보원</div></td></tr><tr role="row" aria-rowindex="7" class=" rg-data-row rg-alternate-row" style="height: 55px;"><td role="gridcell" class="rg-data-cell grid-cell__left rg-data-readonly-cell"><div class="rg-renderer" style="width: 620px; overflow: hidden; max-height: 54px;"><span><p class="bold" style="font-weight: bold;">재정지출추이(본예산총지출기준)</p><p>정부의 본예산 기준 일반회계, 특별회계, 기금별 총지출 규모 현</p></span></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 309px; overflow: hidden; max-height: 54px;"><button class="btnS colWh">SHEET</button><button class="btnS colWh">Open API</button></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 186px; overflow: hidden; max-height: 54px;">연간</div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 247px; overflow: hidden; max-height: 54px;">한국재정정보원</div></td></tr><tr role="row" aria-rowindex="8" class=" rg-data-row" style="height: 55px;"><td role="gridcell" class="rg-data-cell grid-cell__left rg-data-readonly-cell"><div class="rg-renderer" style="width: 620px; overflow: hidden; max-height: 54px;"><span><p class="bold" style="font-weight: bold;">재정지출추이(총계기준)</p><p>정부의 총계 기준 일반회계, 특별회계, 기금별 순지출 규모 현황</p></span></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 309px; overflow: hidden; max-height: 54px;"><button class="btnS colWh">SHEET</button><button class="btnS colWh">Open API</button></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 186px; overflow: hidden; max-height: 54px;">연간</div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 247px; overflow: hidden; max-height: 54px;">한국재정정보원</div></td></tr><tr role="row" aria-rowindex="9" class=" rg-data-row rg-alternate-row" style="height: 55px;"><td role="gridcell" class="rg-data-cell grid-cell__left rg-data-readonly-cell"><div class="rg-renderer" style="width: 620px; overflow: hidden; max-height: 54px;"><span><p class="bold" style="font-weight: bold;">특별회계별재정지출추이(총지출기준)</p><p>특정한 목적을 위해 운영되는 특별회계의 회계별 총지출 규모 현황</p></span></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 309px; overflow: hidden; max-height: 54px;"><button class="btnS colWh">SHEET</button><button class="btnS colWh">Open API</button></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 186px; overflow: hidden; max-height: 54px;">연간</div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 247px; overflow: hidden; max-height: 54px;">한국재정정보원</div></td></tr><tr role="row" aria-rowindex="10" class=" rg-data-row" style="height: 55px;"><td role="gridcell" class="rg-data-cell grid-cell__left rg-data-readonly-cell"><div class="rg-renderer" style="width: 620px; overflow: hidden; max-height: 54px;"><span><p class="bold" style="font-weight: bold;">기금성격별운용규모(총지출기준)</p><p>기금운용 성격별(사업성기금, 사회보험성기금, 계정성기금) 총지출</p></span></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 309px; overflow: hidden; max-height: 54px;"><button class="btnS colWh">SHEET</button><button class="btnS colWh">Open API</button></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 186px; overflow: hidden; max-height: 54px;">연간</div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 247px; overflow: hidden; max-height: 54px;">한국재정정보원</div></td></tr><tr role="row" aria-rowindex="11" class=" rg-data-row rg-alternate-row" style="height: 55px;"><td role="gridcell" class="rg-data-cell grid-cell__left rg-data-readonly-cell"><div class="rg-renderer" style="width: 620px; overflow: hidden; max-height: 54px;"><span><p class="bold" style="font-weight: bold;">사업성기금운용규모(총지출기준)</p><p>사업성 기금의 회계별(주택도시기금, 국민체육진흥기금 등) 총지출</p></span></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 309px; overflow: hidden; max-height: 54px;"><button class="btnS colWh">SHEET</button><button class="btnS colWh">Open API</button></div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 186px; overflow: hidden; max-height: 54px;">연간</div></td><td role="gridcell" class="rg-data-cell grid-cell__center rg-data-readonly-cell"><div class="rg-renderer" style="width: 247px; overflow: hidden; max-height: 54px;">한국재정정보원</div></td></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr><tr role="row" style="display: none;"></tr></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden; display: none;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden; display: none;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div class="rg-header" style="position: absolute; box-sizing: border-box; overflow: hidden; left: 0px; top: 0px; width: 1366px; height: 55px;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead><tr role="row" aria-hidden="true" style="border: 0px !important;"><th scope="col" style="margin: 0px !important; padding: 0px !important; font-size: 0px !important; line-height: 0px !important; height: 0px; width: 621px;">재정데이터명</th><th scope="col" style="margin: 0px !important; padding: 0px !important; font-size: 0px !important; line-height: 0px !important; height: 0px; width: 310px;">서비스 유형</th><th scope="col" style="margin: 0px !important; padding: 0px !important; font-size: 0px !important; line-height: 0px !important; height: 0px; width: 187px;">공표시기</th><th scope="col" style="margin: 0px !important; padding: 0px !important; font-size: 0px !important; line-height: 0px !important; height: 0px; width: 248px;">생산기관</th></tr></thead><tbody><tr style="height: 55px;"><td role="gridcell" class="rg-header-cell"><div class="rg-header-renderer" style="max-height: 54px; overflow: hidden;"><span>재정데이터명</span></div></td><td role="gridcell" class="rg-header-cell"><div class="rg-header-renderer" style="max-height: 54px; overflow: hidden;"><span>서비스 유형</span></div></td><td role="gridcell" class="rg-header-cell"><div class="rg-header-renderer" style="max-height: 54px; overflow: hidden;"><span>공표시기</span></div></td><td role="gridcell" class="rg-header-cell"><div class="rg-header-renderer" style="max-height: 54px; overflow: hidden;"><span>생산기관</span></div></td></tr></tbody></table></div></div><div style="position: absolute; box-sizing: border-box; display: none;"><div style="position: absolute; box-sizing: border-box; overflow: hidden; display: none;"><table role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden; display: none;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden; display: none;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden; display: none;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div></div><div style="position: absolute; box-sizing: border-box; display: none;"><div style="position: absolute; box-sizing: border-box; overflow: hidden; display: none;"><table role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden; display: none;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden; display: none;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden; display: none;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div></div><div style="position: absolute; box-sizing: border-box; display: none;"><div class="rg-rowbarcontainer" style="position: absolute; box-sizing: border-box; overflow: hidden;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead><tr role="row" aria-hidden="true" style="border: 0px !important;"></tr></thead><tbody><tr role="row" class="rg-row-bar" style="height: 55px;"></tr><tr role="row" class="rg-row-bar" style="height: 55px;"></tr><tr role="row" class="rg-row-bar" style="height: 55px;"></tr><tr role="row" class="rg-row-bar" style="height: 55px;"></tr><tr role="row" class="rg-row-bar" style="height: 55px;"></tr><tr role="row" class="rg-row-bar" style="height: 55px;"></tr><tr role="row" class="rg-row-bar" style="height: 55px;"></tr><tr role="row" class="rg-row-bar" style="height: 55px;"></tr><tr role="row" class="rg-row-bar" style="height: 55px;"></tr><tr role="row" class="rg-row-bar" style="height: 55px;"></tr></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead><tr role="row" aria-hidden="true" style="border: 0px !important;"></tr></thead><tbody><tr style="height: 55px;"></tr></tbody></table></div></div><div style="position: absolute; box-sizing: border-box; display: none;"><div style="position: absolute; box-sizing: border-box; overflow: hidden;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div><div style="position: absolute; box-sizing: border-box; overflow: hidden;"><table aria-hidden="true" role="grid" class="rg-table" style="table-layout: fixed !important; width: 100% !important;"><caption style="height: 0px; width: 0px; overflow: hidden; padding: 0px !important; box-sizing: border-box;">grid table </caption><thead></thead><tbody></tbody></table></div></div><div class="" style="position: absolute; box-sizing: border-box; left: -10px; top: -10px; width: 1px; height: 1px;"><div style="position: absolute; box-sizing: border-box; overflow: hidden; display: none;"><span class="rg-group-panel-message"></span></div></div><div style="position: absolute; box-sizing: border-box; overflow: hidden !important; pointer-events: none !important; display: none;"></div><div class="" style="position: absolute; box-sizing: border-box; left: 0px; top: 0px; width: 0px; height: 0px;"></div><div class="" style="position: absolute; box-sizing: border-box; left: 0px; top: 0px; width: 0px; height: 0px;"><div style="position: absolute; box-sizing: border-box; pointer-events: none !important; display: none;"></div><div style="position: absolute; box-sizing: border-box; pointer-events: none !important; display: none;"></div><div style="position: absolute; box-sizing: border-box; pointer-events: none !important; display: none;"></div><div style="position: absolute; box-sizing: border-box; pointer-events: none !important; background: none !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: initial !important; overflow: hidden !important; display: none;"><div style="position: absolute; box-sizing: border-box; pointer-events: none !important;"></div></div><div style="position: absolute; box-sizing: border-box; pointer-events: none !important; background: none !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: initial !important; overflow: hidden !important; display: none;"><div style="position: absolute; box-sizing: border-box; pointer-events: none !important;"></div></div></div><div style="position: absolute; box-sizing: border-box; display: none;"><div style="position: absolute; box-sizing: border-box;"></div><div style="position: absolute; box-sizing: border-box;"></div><div style="position: absolute; box-sizing: border-box;"></div><div style="position: absolute; box-sizing: border-box;"></div></div><div style="position: absolute; box-sizing: border-box; display: none;"><div style="position: absolute; box-sizing: border-box;"></div><div style="position: absolute; box-sizing: border-box;"></div><div style="position: absolute; box-sizing: border-box;"></div><div style="position: absolute; box-sizing: border-box;"></div></div><div style="position: absolute; box-sizing: border-box; display: none;"></div></div><div style="position: absolute; box-sizing: border-box; display: none;"><span>조회된 내용이 없습니다.</span></div></div></div><div aria-hidden="true" class="rg-body"><table aria-hidden="true" class="rg-table" style="width: 1000px; height: 1px; left: -10000px; position: absolute;"><caption style="height: 0px; width: 0px; box-sizing: border-box; overflow: hidden;">grid measurer table</caption><tbody><tr class="rg-data-row"><td class="rg-data-cell"><div>AYwyhi우리테크</div></td></tr></tbody></table></div><span aria-hidden="true" style="position: absolute; left: -10000px; top: -10000px; display: block;"></span><input type="checkbox" title="grid check measurer" tabindex="-1" aria-hidden="true" style="position: absolute; left: -1000px; top: -11000px; display: block;"><div spellcheck="false" aria-hidden="true" class="rg-editor-container" style="position: absolute; width: 0px; height: 0px; padding: 0px; margin: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; box-shadow: none;"><input aria-hidden="true" autocomplete="off" tabindex="-1" class="rg-editor rg-text-editor" style="position: absolute; box-sizing: border-box; margin: 0px; padding: 0px 2px; overflow-wrap: normal; overflow: hidden; resize: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; outline: none; left: 0px; top: 0px; width: 100%; height: 100%; -webkit-user-modify: read-write-plaintext-only; white-space: pre; transform: translateZ(0px);"></div></div></div><div class="rg-filter-selector" aria-hidden="true" style="position: absolute; display: none;"></div><div class="paging padding0"><ul><li class="first"><a href="javascript:void(0);" title="처음페이지">처음</a></li><li class="prev"><a href="javascript:void(0);" title="이전페이지">이전</a></li><li><ul class="grid-page__list"><li><a class="grid-page__item grid-page__item-selected" a="" href="javascript:void(0);" tabindex="0" title=" 1 번째페이지 선택됨">1</a></li><li><a class="grid-page__item" a="" href="javascript:void(0);" tabindex="0" title=" 2 번째페이지 ">2</a></li><li><a class="grid-page__item" a="" href="javascript:void(0);" tabindex="0" title=" 3 번째페이지 ">3</a></li><li><a class="grid-page__item" a="" href="javascript:void(0);" tabindex="0" title=" 4 번째페이지 ">4</a></li><li><a class="grid-page__item" a="" href="javascript:void(0);" tabindex="0" title=" 5 번째페이지 ">5</a></li></ul></li><li class="next"><a href="javascript:void(0);" title="다음페이지">다음</a></li><li class="last"><a href="javascript:void(0);" title="마지막페이지">마지막</a></li></ul></div><table id="gridTable">
+            <tbody><tr>
+                </tr></tbody><colgroup>
+                    <col width="400" style="text-align: left">
+                    <col width="200" style="text-align: center">
+                    <col width="120" style="text-align: center">
+                    <col width="160" style="text-align: center">
+                </colgroup>
+                <tbody><tr>
+                
+                
+                
+            </tr>
+        </tbody></table>
+    </div>
+</div> <!-- //inner -->
+
+
+            <div id="myProgress">
+              <img src="/css/images/sample/waitimage.gif" style="position: relative; display:block; width:50px;height:50px; margin: 0px auto;" alt="waitimage">
+            </div>
+         </section>
+      </div><!-- //contents -->
+        <aside class="quickMenuW" id="btnQuickMenu">
+          <div class="quickMenu">
+            <div class="sclWrap">
+              <div class="sclBox">
+                <div class="sclInner">
+                  <div class="swiper-button-prev swiper-button-disabled" id="swiper-button-prev" role="button" aria-label="Previous slide" aria-disabled="true"></div>
+                  <div class="sclQuick swiper-container swiper-container-vertical">
+                    <ul class="swiper-wrapper" id="quickRight" style="transition-duration: 0ms; transform: translate3d(0px, 0px, 0px);">
+                    
+
+
+
+<li class="swiper-slide swiper-slide-active" style="height: 87.5px;"><a href="/op/ko/us/UOPKOUSA01" title="우리나라 재정현황"><img src="/images/q_ico/UOPKOUSA01.png" alt=""><p>우리나라 재정현황</p></a></li>
+<li class="swiper-slide swiper-slide-next" style="height: 87.5px;"><a href="/op/ko/sm/UOPKOSMA03" title="주요재정지표"><img src="/images/q_ico/UOPKOSMA03.png" alt=""><p>주요재정지표</p></a></li>
+<li class="swiper-slide" style="height: 87.5px;"><a href="/op/ko/sm/UOPKOSMA08" title="분야별지출"><img src="/images/q_ico/UOPKOSMA08.png" alt=""><p>분야별지출</p></a></li>
+<li class="swiper-slide" style="height: 87.5px;"><a href="/op/ko/pc/UOPKOPCA02" title="공지사항"><img src="/images/q_ico/UOPKOPCA02.png" alt=""><p>공지사항</p></a></li>
+</ul>
+                  <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+                  <div class="swiper-button-next swiper-button-disabled" id="swiper-button-next" role="button" aria-label="Next slide" aria-disabled="true"></div>
+                  <script type="text/javascript">
+                    var swiper = new Swiper('.sclQuick', {
+                      direction: 'vertical',
+                      slidesPerView: 4,
+                      //spaceBetween: 30,
+                      navigation: {
+                        nextEl: '.sclInner .swiper-button-next',
+                        prevEl: '.sclInner .swiper-button-prev',
+                      },
+                    });
+                  </script>
+                </div>
+              </div>
+              <a href="javascript:fn_QmnuSetting('');" id="quickMenuSettingIcon" class="setBtn" title="퀵메뉴 설정하기"><span>설정</span></a>
+            </div>
+            <a href="javascript:void(0);" title="위로가기" class="topBtn">TOP</a>
+<!--             <a href="javascript:biz.fn_popupQdic()" class="libBtn" title="재정용어사전검색 새창열림">재정용어 사전</a> 비활성화-->
+            <!-- <a href="/op/ko/fd/UOPKOFDA40?pageIndex=1&chosung1=가&chosung2=나&chosungId=kor_0&searchText=" class="libBtn">재정용어 사전</a> -->
+          </div>
+        </aside>
+      <!-- //quickMenu -->
+          <article class="layerPopupW type2" id="snspop" role="dialog" tabindex="0">
+              <!-- layer_pop -->
+              <div class="layerPopup popup__infobox">
+                <header class="popup__header">
+                  <h1>공유하기</h1>
+                  <button type="button" class="popClose" title="닫기">닫기</button>
+                </header>
+                <div class="popup__content">
+                  <section class="section__box">
+                 <div class="sns_login sns_pop">
+                     <ul>
+                         <li class="log01"><a href="javascript:void(0);" id="shareMoKakao" title="카카오톡  공유하기"><p>카카오톡<span>KakaoTalk</span></p></a></li>
+                         <li class="log02"><a href="javascript:void(0);" id="shareMoTwitter" title="트위터  공유하기"><p>트위터<span>Twitter</span></p></a></li>
+                         <li class="log03"><a href="javascript:void(0);" id="shareMoFacebook" title="페이스북 공유하기"><p>페이스북<span>Facebook</span></p></a></li>
+                         <li class="log04"><a href="javascript:void(0);" id="shareMoNaver" title="네이버  공유하기"><p>네이버<span>Naver</span></p></a></li>
+                     </ul>
+                 </div>
+                    <div class="btnLayer">
+                      <a href="javascript: return false;" class="btnClose popClose lastFocus" title="닫기">닫기</a>
+                    </div>
+                  </section>
+                </div>
+            </div>
+        </article>
+     <!-- // sns_popup -->
+    </section><!-- container -->
+    <footer id="footer">
+      
+<!-- class="mainFooter" : 메인 적용, class:"footerType2" : 타입2 적용  -->
+<div class="inner">
+  <!-- <p class="btnTop"><a href="#wrap" title="상단으로 이동">상단으로 이동</a></p> -->
+      <ul>
+          <li class="logo"><a href="http://www.mpb.go.kr" rel="noopener noreferrer" alt="기획재정부" title="기획예산처 바로가기">기획재정부</a></li>
+          <li class="kpfis"><a href="https://www.fis.kr/ko" rel="noopener noreferrer" alt="한국재정정보원" title="한국재정정보원 바로가기">한국재정정보원</a></li>
+          <li class="waMark"><a href="http://webwatch.or.kr" alt="과학기술정보통신부 WA(WEB접근성) 품질인증 마크, 웹와치(WebWatch) 2026.01.27~2027.01.26" rel="noopener noreferrer" title="WA 품질인증 마크, 웹와치(WebWatch) 2026.01.27~2027.01.26" target="_blank">WA 품질인증 마크, 웹와치(WebWatch) 2026.01.27~2027.01.26</a></li>
+      </ul>
+  <nav class="fUtil">
+    <ul>
+      <li><a href="/op/ko/cn/UOPKOCNA09" title="이용약관">이용약관</a></li>
+      <li><a href="/op/ko/cn/UOPKOCNA17" title="개인정보처리방침"><span class="point-color-blue">개인정보처리방침</span></a></li>
+      <li><a href="/op/ko/cn/UOPKOCNA10" title="저작권 및 공공데이터 이용정책">저작권 및 공공데이터 이용정책</a></li>
+      <li><a href="/op/ko/cn/UOPKOCNA11" title="이메일무단수집거부">이메일무단수집거부</a></li>
+      <li><a href="/op/ko/cn/UOPKOCNA12" title="공공데이터 개방">공공데이터 개방</a></li>
+    </ul>
+  </nav>
+
+  <div class="footerBottom">
+    <address><span>(30112)</span> 세종특별자치시 도움6로 42 정부세종청사 중앙동 기획예산처</address>
+    <p class="copy">고객센터 번호 : 1811-8822</p>
+    <p class="copy">Copyright 2022 기획예산처 All Rights Reserved.</p>
+  </div>
+
+</div> <!-- //inner -->
+
+<!-- 로딩바  -->
+<div class="loading_layer" style="display: none;">
+  <div class="ico_area">
+    <img src="/images/waitimage6.gif" alt="waitimage">
+    <span class="line"></span>
+  </div>
+</div>
+
+    </footer>
+  </div>
+
+
+
+
+
+
+
+
+<script language="javascript">
+(function () {
+    var _XM_TID = '6830274385018960656';
+    var _XM_TRACE_ELAPSE = '0';
+    var _XM_CLIENT_API = '_XM_CLIENT_API';
+    var _XM_TID_HEADER = 'X-Xm-Tid';
+    var _XM_TRACE_ELAPSE_HEADER = 'X-Xm-ElapseTime';
+
+
+    var openProxied = window.XMLHttpRequest.prototype.open;
+    window.XMLHttpRequest.prototype.open = function () {
+        if (arguments[1].indexOf(_XM_CLIENT_API) == -1) {
+            if (document.removeEventListener) {
+                this.removeEventListener("loadstart", _xm_loadstart);
+                this.removeEventListener("loadend", _xm_loadend);
+            }
+            else {
+                this.detachEvent("loadstart", _xm_loadstart);
+                this.detachEvent("loadend", _xm_loadend);
+            }
+            if (this.addEventListener) {
+                this.addEventListener("loadstart", _xm_loadstart);
+                this.addEventListener("loadend", _xm_loadend);
+            }
+            else if (this.attachEvent) {
+                this.attachEvent("onloadstart", _xm_loadstart);
+                this.attachEvent("onloadend", _xm_loadend);
+            }
+        }
+        return openProxied.apply(this, [].slice.call(arguments));
+    };
+
+    var _xm_loadstart = function () {
+        var eventProxied = this.onreadystatechange;
+        this.onreadystatechange = function () {
+            if (this.readyState === XMLHttpRequest.DONE) {
+                this._xm_clientinfo.es = Date.now();
+            }
+
+            if (eventProxied != null && typeof eventProxied != 'undefined') {
+                eventProxied.apply(this, [].slice.call(arguments));
+            }
+
+            if (this.readyState === XMLHttpRequest.DONE) {
+                this._xm_clientinfo.ee = Date.now();
+            }
+        };
+        this._xm_clientinfo = __xm_create_clientinfo();
+        this._xm_clientinfo.ss = Date.now();
+        this._xm_clientinfo.se = Date.now();
+    };
+
+    var _xm_loadend = function () {
+        if (typeof this._xm_clientinfo == 'undefined') return;
+        if (this._xm_clientinfo.es == 0) {
+            this._xm_clientinfo.es = Date.now();
+            this._xm_clientinfo.ee = Date.now();
+        }
+        this._xm_clientinfo.tid = this.getResponseHeader(_XM_TID_HEADER);
+        var traceElapseTime = this.getResponseHeader(_XM_TRACE_ELAPSE_HEADER);
+
+        if (typeof traceElapseTime == 'undefined' || typeof this._xm_clientinfo.tid == 'undefined') {
+            return;
+        }
+
+        if (traceElapseTime > this._xm_clientinfo.ee - this._xm_clientinfo.ss) {
+            return;
+        }
+
+        var _xm_clientinfo = this._xm_clientinfo;
+        __xm_send_post(_xm_clientinfo);
+    };
+
+    function __xm_create_clientinfo() {
+        var clientinfo = {};
+        clientinfo.tid = 0;
+        clientinfo.ss = 0;
+        clientinfo.se = 0;
+        clientinfo.es = 0;
+        clientinfo.ee = 0;
+        return clientinfo;
+    }
+
+    function __xm_send_post(clientinfo) {
+        try{
+            var queryParameters = 'tid=' + clientinfo.tid + '&ss=' + clientinfo.ss + "&se=" + clientinfo.se;
+            queryParameters += '&es=' + clientinfo.es + "&ee=" + clientinfo.ee;
+
+            var xmlhttp;
+            if (window.XMLHttpRequest) {
+                xmlhttp = new XMLHttpRequest();
+            } else {
+                xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+            }
+
+            xmlhttp.open('GET', './'+_XM_CLIENT_API+'?' + queryParameters, true);
+            xmlhttp.send(null);
+
+            if (true) {
+                var sendElapseTime = clientinfo.se - clientinfo.ss;
+                var recvElapseTime = clientinfo.ee - clientinfo.es;
+                var serverElapseTime = clientinfo.es - clientinfo.se;
+
+                console.log('__xm_send_post serverElapseTime=' + serverElapseTime + ', sendElapseTime=' + sendElapseTime + ', recvElapseTime=' + recvElapseTime);
+            }
+        }
+        catch(e) {
+
+        }
+    }
+
+    var _xm_window_load = function () {
+        //return;
+        setTimeout(function () {
+            var timing = window.performance.timing;
+            var clientinfo = __xm_create_clientinfo();
+            clientinfo.ss = timing.navigationStart;
+            clientinfo.se = timing.connectEnd;
+            clientinfo.es = timing.responseEnd;
+            clientinfo.ee = timing.loadEventEnd;
+            clientinfo.tid = _XM_TID;
+
+            if (_XM_TRACE_ELAPSE > clientinfo.ee - clientinfo.ss) {
+                return;
+            }
+
+            __xm_send_post(clientinfo);
+        }, 0);
+    };
+
+    if (!window.performance || !window.performance.timing) {
+        return;
+    }
+
+    if (this.addEventListener) {
+        this.addEventListener("load", _xm_window_load);
+    }
+    else if (this.attachEvent) {
+        this.attachEvent("onload", _xm_window_load);
+    }
+})();
+</script><script type="text/javascript">
+//window.onload = function() {
+    initQuickMenuLoad();
+    fn_QmnuRefresh();
+//}
+</script>
+<div id="fb-root" class=" fb_reset"><div style="position: absolute; top: -10000px; width: 0px; height: 0px;"><div></div></div></div></body></html>
